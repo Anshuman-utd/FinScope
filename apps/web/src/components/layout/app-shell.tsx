@@ -5,6 +5,10 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import {
   Bookmark,
+  Sparkles,
+  History,
+  Scale,
+  FileCheck2,
   Building2,
   ChevronRight,
   LayoutDashboard,
@@ -24,6 +28,10 @@ const links = [
   { href: "/dashboard", label: "Overview", icon: LayoutDashboard },
   { href: "/companies", label: "Company explorer", icon: Building2 },
   { href: "/watchlist", label: "Watchlist", icon: Bookmark },
+  { href: "/research", label: "AI Research", icon: Sparkles },
+  { href: "/research/history", label: "Research history", icon: History },
+  { href: "/compare", label: "Company compare", icon: Scale },
+  { href: "/reports", label: "Reports", icon: FileCheck2 },
   { href: "/settings", label: "Account settings", icon: Settings },
 ];
 export function AppShell({
@@ -47,7 +55,9 @@ export function AppShell({
     return () => window.removeEventListener("keydown", closeOnEscape);
   }, [open]);
   const label =
-    links.find((l) => path.startsWith(l.href))?.label || "Research workspace";
+    [...links]
+      .sort((a, b) => b.href.length - a.href.length)
+      .find((l) => path.startsWith(l.href))?.label || "Research workspace";
   async function logout() {
     setBusy(true);
     try {
@@ -102,8 +112,26 @@ export function AppShell({
               key={href}
               href={href}
               onClick={() => setOpen(false)}
-              aria-current={path.startsWith(href) ? "page" : undefined}
-              className={path.startsWith(href) ? "nav-link active" : "nav-link"}
+              aria-current={
+                (
+                  href === "/research"
+                    ? path === "/research" ||
+                      /^\/research\/(?!history)/.test(path)
+                    : path.startsWith(href)
+                )
+                  ? "page"
+                  : undefined
+              }
+              className={
+                (
+                  href === "/research"
+                    ? path === "/research" ||
+                      /^\/research\/(?!history)/.test(path)
+                    : path.startsWith(href)
+                )
+                  ? "nav-link active"
+                  : "nav-link"
+              }
             >
               <Icon size={18} />
               {label}

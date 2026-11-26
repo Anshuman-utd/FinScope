@@ -65,7 +65,7 @@ export default function Landing() {
             <div className="preview-header">
               <ScanLine size={20} />
               <span>THE RESEARCH WORKSPACE</span>
-              <span className="badge">Phase 01</span>
+              <span className="badge">Phase 02</span>
             </div>
             <div className="preview-search">
               <Search size={18} />

@@ -39,6 +39,7 @@ export function title(metric: string): string {
         operating_cash_flow: "Operating cash flow",
         capital_expenditures: "Capital expenditures",
         free_cash_flow: "Free cash flow",
+        cash_flow_growth: "Operating cash flow growth",
         revenue_growth: "Revenue growth",
         assets: "Total assets",
         liabilities: "Total liabilities",

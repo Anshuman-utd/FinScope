@@ -1,6 +1,12 @@
 import { NextRequest } from "next/server";
 
-const allowedRoots = new Set(["auth", "companies", "watchlist", "health"]);
+const allowedRoots = new Set([
+  "auth",
+  "companies",
+  "watchlist",
+  "health",
+  "research",
+]);
 async function proxy(
   request: NextRequest,
   context: { params: Promise<{ path: string[] }> },
@@ -31,6 +37,13 @@ async function proxy(
     headers.set("Origin", origin);
     headers.set("X-FinScope-Request", "1");
   }
+  const eventStream =
+    path[0] === "research" && path[1] === "jobs" && path[3] === "events";
+  if (eventStream) {
+    headers.set("Accept", "text/event-stream");
+    const cursor = request.headers.get("last-event-id");
+    if (cursor) headers.set("Last-Event-ID", cursor);
+  }
   try {
     const upstream = await fetch(
       `${process.env.API_INTERNAL_URL || "http://127.0.0.1:8000"}/api/v1/${path.join("/")}${request.nextUrl.search}`,
@@ -40,18 +53,22 @@ async function proxy(
         body: mutation ? await request.text() : undefined,
         cache: "no-store",
         redirect: "manual",
-        signal: AbortSignal.timeout(120000),
+        signal: eventStream ? request.signal : AbortSignal.timeout(120000),
       },
     );
     const output = new Headers({
-      "Content-Type": "application/json",
-      "Cache-Control": "no-store",
+      "Content-Type":
+        upstream.headers.get("content-type") || "application/json",
+      "Cache-Control": "no-store, no-transform",
     });
     for (const cookie of upstream.headers.getSetCookie())
       output.append("Set-Cookie", cookie);
     const retry = upstream.headers.get("retry-after");
     if (retry) output.set("Retry-After", retry);
-    return new Response(await upstream.text(), {
+    const disposition = upstream.headers.get("content-disposition");
+    if (disposition) output.set("Content-Disposition", disposition);
+    if (eventStream) output.set("X-Accel-Buffering", "no");
+    return new Response(upstream.body, {
       status: upstream.status,
       headers: output,
     });
