@@ -194,15 +194,19 @@ def calculate(
             "operating_cash_flow - capital_expenditures",
         )
     if previous and 300 <= (end - previous.period_end).days <= 430:
-        revenue, prior = values.get("revenue"), previous.values.get("revenue")
-        if revenue and prior and prior.value > 0:
-            derived(
-                "revenue_growth",
-                (revenue.value / prior.value - 1) * 100,
-                "percent",
-                [revenue, prior],
-                "(revenue / prior_revenue - 1) * 100",
-            )
+        for metric, output in [
+            ("revenue", "revenue_growth"),
+            ("operating_cash_flow", "cash_flow_growth"),
+        ]:
+            current, prior = values.get(metric), previous.values.get(metric)
+            if current and prior and prior.value > 0 and current.unit == prior.unit:
+                derived(
+                    output,
+                    (current.value / prior.value - 1) * 100,
+                    "percent",
+                    [current, prior],
+                    f"({metric} / prior_{metric} - 1) * 100",
+                )
         assets, old_assets, income = (
             values.get("assets"),
             previous.values.get("assets"),

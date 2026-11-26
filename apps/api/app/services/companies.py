@@ -136,7 +136,7 @@ class CompanyService:
                 f"https://data.sec.gov/api/xbrl/companyfacts/CIK{company.cik}.json",
                 self.settings.facts_ttl_hours,
             )
-            marker_key = f"normalized:{company.id}"
+            marker_key = f"normalized:annual-v2:{company.id}"
             marker = await db.get(CacheEntry, marker_key)
             if marker is None or marker.fetched_at < cache.fetched_at:
                 periods = normalize(cache.payload, company.cik)

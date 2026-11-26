@@ -22,8 +22,11 @@ class SECClient:
         self.settings, self.client = settings, client
         self.lock = asyncio.Lock()
         self.next_request = 0.0
+        self.distributed_pace = None
 
     async def _pace(self):
+        if self.distributed_pace is not None:
+            await self.distributed_pace()
         async with self.lock:
             await asyncio.sleep(max(0, self.next_request - monotonic()))
             self.next_request = monotonic() + 1 / self.settings.sec_requests_per_second
@@ -42,7 +45,7 @@ class SECClient:
                     pass
         return 0
 
-    async def get(self, url: str) -> dict[str, Any]:
+    async def _request(self, url: str, document: bool = False):
         parsed = urlparse(url)
         if (
             parsed.scheme != "https"
@@ -59,7 +62,24 @@ class SECClient:
             await self._pace()
             delay = 0.0
             try:
-                response = await self.client.get(url, headers={"User-Agent": agent})
+                async with self.client.stream(
+                    "GET", url, headers={"User-Agent": agent}
+                ) as streamed:
+                    chunks, size = [], 0
+                    async for chunk in streamed.aiter_bytes():
+                        size += len(chunk)
+                        if size > self.settings.document_max_bytes:
+                            raise SECError("SEC response exceeds the configured size limit")
+                        chunks.append(chunk)
+                    decoded_headers = dict(streamed.headers)
+                    decoded_headers.pop("content-encoding", None)
+                    decoded_headers.pop("content-length", None)
+                    response = httpx.Response(
+                        streamed.status_code,
+                        headers=decoded_headers,
+                        content=b"".join(chunks),
+                        request=streamed.request,
+                    )
                 if response.status_code == 403:
                     raise SECError(
                         "SEC denied this request. Check your contact configuration and try later."
@@ -77,11 +97,18 @@ class SECClient:
                         "Temporary SEC failure", request=response.request, response=response
                     )
                 response.raise_for_status()
+                if document:
+                    content_type = response.headers.get("content-type", "").lower()
+                    if not any(
+                        kind in content_type for kind in ("text/html", "application/xhtml+xml")
+                    ):
+                        raise SECError("SEC filing is not an HTML document")
+                    return response.content
                 data = response.json(parse_float=str)
                 if not isinstance(data, dict):
                     raise SECError("SEC returned an unexpected response.")
                 return data
-            except (httpx.TransportError, httpx.HTTPStatusError) as exc:
+            except (httpx.RequestError, httpx.HTTPStatusError) as exc:
                 if isinstance(exc, httpx.HTTPStatusError) and exc.response.status_code < 429:
                     raise SECError("SEC returned an unexpected status.") from exc
                 if attempt == 3:
@@ -92,3 +119,12 @@ class SECClient:
             except ValueError as exc:
                 raise SECError("SEC returned invalid JSON.") from exc
         raise SECError("SEC is temporarily unavailable")
+
+    async def get(self, url: str) -> dict[str, Any]:
+        return await self._request(url)
+
+    async def document(self, url: str) -> bytes:
+        parsed = urlparse(url)
+        if parsed.netloc != "www.sec.gov" or not parsed.path.startswith("/Archives/edgar/data/"):
+            raise SECError("Only original SEC filing archive documents can be ingested", 400)
+        return await self._request(url, document=True)
