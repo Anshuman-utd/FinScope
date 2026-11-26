@@ -1,0 +1,96 @@
+{
+  "kind": "deterministic_component_benchmark",
+  "fixture_source": "SEC EDGAR public data",
+  "cases": [
+    {
+      "case": "Source-linked financial lookup",
+      "passed": true,
+      "category": "provenance"
+    },
+    {
+      "case": "Stable citation identities",
+      "passed": true,
+      "category": "citation"
+    },
+    {
+      "case": "Reported net margin 2024-09-28",
+      "passed": true,
+      "category": "numerical"
+    },
+    {
+      "case": "Reported net margin 2025-09-27",
+      "passed": true,
+      "category": "numerical"
+    },
+    {
+      "case": "Reported net margin 2026-09-26",
+      "passed": true,
+      "category": "numerical"
+    },
+    {
+      "case": "Reported net margin 2024-06-30",
+      "passed": true,
+      "category": "numerical"
+    },
+    {
+      "case": "Reported net margin 2025-06-30",
+      "passed": true,
+      "category": "numerical"
+    },
+    {
+      "case": "Reported net margin 2026-06-30",
+      "passed": true,
+      "category": "numerical"
+    },
+    {
+      "case": "Explicit fiscal alignment limitation",
+      "passed": true,
+      "category": "comparison"
+    },
+    {
+      "case": "Missing statements do not become zero",
+      "passed": true,
+      "category": "missing_data"
+    },
+    {
+      "case": "Arbitrary path",
+      "passed": true,
+      "category": "tool_arguments"
+    },
+    {
+      "case": "Unbounded years",
+      "passed": true,
+      "category": "tool_arguments"
+    },
+    {
+      "case": "Duplicate company comparison rejected",
+      "passed": true,
+      "category": "comparison"
+    },
+    {
+      "case": "Unsafe SQL/shell tools absent",
+      "passed": true,
+      "category": "tool_security"
+    },
+    {
+      "case": "Executable HTML removed while quoted text remains data",
+      "passed": true,
+      "category": "injection_boundary"
+    },
+    {
+      "case": "Cosine handles missing/zero vectors",
+      "passed": true,
+      "category": "retrieval_math"
+    }
+  ],
+  "passed": 16,
+  "total": 16,
+  "latency_ms": 62.95,
+  "llm_calls": 0,
+  "tokens": 0,
+  "estimated_api_cost_usd": 0,
+  "limitations": [
+    "This benchmark measures component invariants, not end-to-end model accuracy.",
+    "It does not measure live tool selection, retrieval relevance, or claim entailment. Use opt-in integration tests and review live reports for those behaviors."
+  ]
+}

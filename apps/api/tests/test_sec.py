@@ -138,3 +138,17 @@ def test_malformed_directory_and_submission_shapes():
         "0000000001",
     )[0]
     assert record["url"].endswith("-index.html")
+
+
+async def test_bounded_downloader_does_not_decode_gzip_twice():
+    import gzip
+
+    compressed = gzip.compress(b'{"ok":true}')
+    async with httpx.AsyncClient(
+        transport=httpx.MockTransport(
+            lambda _: httpx.Response(200, headers={"content-encoding": "gzip"}, content=compressed)
+        )
+    ) as http:
+        assert await SECClient(settings(), http).get("https://data.sec.gov/test.json") == {
+            "ok": True
+        }

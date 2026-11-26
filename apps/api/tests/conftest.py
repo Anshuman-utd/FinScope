@@ -117,6 +117,8 @@ async def stack(tmp_path, facts):
     app = create_app(settings)
     async with app.router.lifespan_context(app):
         app.state.sessions = sessions
+        app.state.financial_tools.sessions = sessions
+        app.state.retrieval.sessions = sessions
         async with httpx.AsyncClient(transport=httpx.MockTransport(upstream)) as sec:
             app.state.sec.client = sec
             async with httpx.AsyncClient(

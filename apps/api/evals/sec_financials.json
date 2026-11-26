@@ -1,0 +1,3496 @@
+{
+  "source": "SEC EDGAR public data",
+  "captured_at": "2026-11-26T18:17:04.809016",
+  "normalization_version": "annual-v2",
+  "financials": [
+    {
+      "company": {
+        "id": "bdd7c900-a698-4d5a-a5c7-d0e07a2b4aeb",
+        "cik": "0000320193",
+        "ticker": "AAPL",
+        "name": "Apple Inc.",
+        "exchange": "Nasdaq",
+        "country": null,
+        "industry": "Electronic Computers",
+        "provider": "sec"
+      },
+      "periods": [
+        {
+          "fiscal_year": 2024,
+          "period_start": "2023-10-01",
+          "period_end": "2024-09-28",
+          "values": {
+            "revenue": {
+              "metric": "revenue",
+              "value": "391035000000.00000000",
+              "unit": "USD",
+              "period_start": "2023-10-01",
+              "period_end": "2024-09-28",
+              "provenance": {
+                "provider": "sec",
+                "cik": "0000320193",
+                "taxonomy": "us-gaap",
+                "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+                "form": "10-K",
+                "accession": "0000320193-26-000026",
+                "filed": "2026-11-03",
+                "period_start": "2023-10-01",
+                "period_end": "2024-09-28",
+                "unit": "USD",
+                "derived": false,
+                "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.html",
+                "fiscal_year": 2024,
+                "annual_start": "2023-10-01"
+              }
+            },
+            "net_income": {
+              "metric": "net_income",
+              "value": "93736000000.00000000",
+              "unit": "USD",
+              "period_start": "2023-10-01",
+              "period_end": "2024-09-28",
+              "provenance": {
+                "provider": "sec",
+                "cik": "0000320193",
+                "taxonomy": "us-gaap",
+                "concept": "NetIncomeLoss",
+                "form": "10-K",
+                "accession": "0000320193-26-000026",
+                "filed": "2026-11-03",
+                "period_start": "2023-10-01",
+                "period_end": "2024-09-28",
+                "unit": "USD",
+                "derived": false,
+                "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.html",
+                "fiscal_year": 2024,
+                "annual_start": "2023-10-01"
+              }
+            },
+            "operating_income": {
+              "metric": "operating_income",
+              "value": "123216000000.00000000",
+              "unit": "USD",
+              "period_start": "2023-10-01",
+              "period_end": "2024-09-28",
+              "provenance": {
+                "provider": "sec",
+                "cik": "0000320193",
+                "taxonomy": "us-gaap",
+                "concept": "OperatingIncomeLoss",
+                "form": "10-K",
+                "accession": "0000320193-26-000026",
+                "filed": "2026-11-03",
+                "period_start": "2023-10-01",
+                "period_end": "2024-09-28",
+                "unit": "USD",
+                "derived": false,
+                "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.html",
+                "fiscal_year": 2024,
+                "annual_start": "2023-10-01"
+              }
+            },
+            "operating_cash_flow": {
+              "metric": "operating_cash_flow",
+              "value": "118254000000.00000000",
+              "unit": "USD",
+              "period_start": "2023-10-01",
+              "period_end": "2024-09-28",
+              "provenance": {
+                "provider": "sec",
+                "cik": "0000320193",
+                "taxonomy": "us-gaap",
+                "concept": "NetCashProvidedByUsedInOperatingActivities",
+                "form": "10-K",
+                "accession": "0000320193-26-000026",
+                "filed": "2026-11-03",
+                "period_start": "2023-10-01",
+                "period_end": "2024-09-28",
+                "unit": "USD",
+                "derived": false,
+                "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.html",
+                "fiscal_year": 2024,
+                "annual_start": "2023-10-01"
+              }
+            },
+            "capital_expenditures": {
+              "metric": "capital_expenditures",
+              "value": "9447000000.00000000",
+              "unit": "USD",
+              "period_start": "2023-10-01",
+              "period_end": "2024-09-28",
+              "provenance": {
+                "provider": "sec",
+                "cik": "0000320193",
+                "taxonomy": "us-gaap",
+                "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
+                "form": "10-K",
+                "accession": "0000320193-26-000026",
+                "filed": "2026-11-03",
+                "period_start": "2023-10-01",
+                "period_end": "2024-09-28",
+                "unit": "USD",
+                "derived": false,
+                "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.html",
+                "fiscal_year": 2024,
+                "annual_start": "2023-10-01"
+              }
+            },
+            "assets": {
+              "metric": "assets",
+              "value": "364980000000.00000000",
+              "unit": "USD",
+              "period_start": null,
+              "period_end": "2024-09-28",
+              "provenance": {
+                "provider": "sec",
+                "cik": "0000320193",
+                "taxonomy": "us-gaap",
+                "concept": "Assets",
+                "form": "10-K",
+                "accession": "0000320193-25-000079",
+                "filed": "2025-10-31",
+                "period_start": null,
+                "period_end": "2024-09-28",
+                "unit": "USD",
+                "derived": false,
+                "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/0000320193-25-000079-index.html",
+                "fiscal_year": 2024,
+                "annual_start": "2023-10-01"
+              }
+            },
+            "liabilities": {
+              "metric": "liabilities",
+              "value": "308030000000.00000000",
+              "unit": "USD",
+              "period_start": null,
+              "period_end": "2024-09-28",
+              "provenance": {
+                "provider": "sec",
+                "cik": "0000320193",
+                "taxonomy": "us-gaap",
+                "concept": "Liabilities",
+                "form": "10-K",
+                "accession": "0000320193-25-000079",
+                "filed": "2025-10-31",
+                "period_start": null,
+                "period_end": "2024-09-28",
+                "unit": "USD",
+                "derived": false,
+                "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/0000320193-25-000079-index.html",
+                "fiscal_year": 2024,
+                "annual_start": "2023-10-01"
+              }
+            },
+            "equity": {
+              "metric": "equity",
+              "value": "56950000000.00000000",
+              "unit": "USD",
+              "period_start": null,
+              "period_end": "2024-09-28",
+              "provenance": {
+                "provider": "sec",
+                "cik": "0000320193",
+                "taxonomy": "us-gaap",
+                "concept": "StockholdersEquity",
+                "form": "10-K",
+                "accession": "0000320193-26-000026",
+                "filed": "2026-11-03",
+                "period_start": null,
+                "period_end": "2024-09-28",
+                "unit": "USD",
+                "derived": false,
+                "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.html",
+                "fiscal_year": 2024,
+                "annual_start": "2023-10-01"
+              }
+            },
+            "net_margin": {
+              "metric": "net_margin",
+              "value": "23.97125577",
+              "unit": "percent",
+              "period_start": "2023-10-01",
+              "period_end": "2024-09-28",
+              "provenance": {
+                "provider": "sec",
+                "cik": "0000320193",
+                "derived": true,
+                "formula": "net_income / revenue * 100",
+                "inputs": [
+                  {
+                    "metric": "net_income",
+                    "value": "93736000000",
+                    "unit": "USD",
+                    "period_start": "2023-10-01",
+                    "period_end": "2024-09-28",
+                    "provenance": {
+                      "provider": "sec",
+                      "cik": "0000320193",
+                      "taxonomy": "us-gaap",
+                      "concept": "NetIncomeLoss",
+                      "form": "10-K",
+                      "accession": "0000320193-26-000026",
+                      "filed": "2026-11-03",
+                      "period_start": "2023-10-01",
+                      "period_end": "2024-09-28",
+                      "unit": "USD",
+                      "derived": false,
+                      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.html"
+                    }
+                  },
+                  {
+                    "metric": "revenue",
+                    "value": "391035000000",
+                    "unit": "USD",
+                    "period_start": "2023-10-01",
+                    "period_end": "2024-09-28",
+                    "provenance": {
+                      "provider": "sec",
+                      "cik": "0000320193",
+                      "taxonomy": "us-gaap",
+                      "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+                      "form": "10-K",
+                      "accession": "0000320193-26-000026",
+                      "filed": "2026-11-03",
+                      "period_start": "2023-10-01",
+                      "period_end": "2024-09-28",
+                      "unit": "USD",
+                      "derived": false,
+                      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.html"
+                    }
+                  }
+                ],
+                "fiscal_year": 2024,
+                "annual_start": "2023-10-01"
+              }
+            },
+            "operating_margin": {
+              "metric": "operating_margin",
+              "value": "31.51022287",
+              "unit": "percent",
+              "period_start": "2023-10-01",
+              "period_end": "2024-09-28",
+              "provenance": {
+                "provider": "sec",
+                "cik": "0000320193",
+                "derived": true,
+                "formula": "operating_income / revenue * 100",
+                "inputs": [
+                  {
+                    "metric": "operating_income",
+                    "value": "123216000000",
+                    "unit": "USD",
+                    "period_start": "2023-10-01",
+                    "period_end": "2024-09-28",
+                    "provenance": {
+                      "provider": "sec",
+                      "cik": "0000320193",
+                      "taxonomy": "us-gaap",
+                      "concept": "OperatingIncomeLoss",
+                      "form": "10-K",
+                      "accession": "0000320193-26-000026",
+                      "filed": "2026-11-03",
+                      "period_start": "2023-10-01",
+                      "period_end": "2024-09-28",
+                      "unit": "USD",
+                      "derived": false,
+                      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.html"
+                    }
+                  },
+                  {
+                    "metric": "revenue",
+                    "value": "391035000000",
+                    "unit": "USD",
+                    "period_start": "2023-10-01",
+                    "period_end": "2024-09-28",
+                    "provenance": {
+                      "provider": "sec",
+                      "cik": "0000320193",
+                      "taxonomy": "us-gaap",
+                      "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+                      "form": "10-K",
+                      "accession": "0000320193-26-000026",
+                      "filed": "2026-11-03",
+                      "period_start": "2023-10-01",
+                      "period_end": "2024-09-28",
+                      "unit": "USD",
+                      "derived": false,
+                      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.html"
+                    }
+                  }
+                ],
+                "fiscal_year": 2024,
+                "annual_start": "2023-10-01"
+              }
+            },
+            "free_cash_flow": {
+              "metric": "free_cash_flow",
+              "value": "108807000000.00000000",
+              "unit": "USD",
+              "period_start": "2023-10-01",
+              "period_end": "2024-09-28",
+              "provenance": {
+                "provider": "sec",
+                "cik": "0000320193",
+                "derived": true,
+                "formula": "operating_cash_flow - capital_expenditures",
+                "inputs": [
+                  {
+                    "metric": "operating_cash_flow",
+                    "value": "118254000000",
+                    "unit": "USD",
+                    "period_start": "2023-10-01",
+                    "period_end": "2024-09-28",
+                    "provenance": {
+                      "provider": "sec",
+                      "cik": "0000320193",
+                      "taxonomy": "us-gaap",
+                      "concept": "NetCashProvidedByUsedInOperatingActivities",
+                      "form": "10-K",
+                      "accession": "0000320193-26-000026",
+                      "filed": "2026-11-03",
+                      "period_start": "2023-10-01",
+                      "period_end": "2024-09-28",
+                      "unit": "USD",
+                      "derived": false,
+                      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.html"
+                    }
+                  },
+                  {
+                    "metric": "capital_expenditures",
+                    "value": "9447000000",
+                    "unit": "USD",
+                    "period_start": "2023-10-01",
+                    "period_end": "2024-09-28",
+                    "provenance": {
+                      "provider": "sec",
+                      "cik": "0000320193",
+                      "taxonomy": "us-gaap",
+                      "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
+                      "form": "10-K",
+                      "accession": "0000320193-26-000026",
+                      "filed": "2026-11-03",
+                      "period_start": "2023-10-01",
+                      "period_end": "2024-09-28",
+                      "unit": "USD",
+                      "derived": false,
+                      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.html"
+                    }
+                  }
+                ],
+                "fiscal_year": 2024,
+                "annual_start": "2023-10-01"
+              }
+            },
+            "revenue_growth": {
+              "metric": "revenue_growth",
+              "value": "2.02199408",
+              "unit": "percent",
+              "period_start": "2023-10-01",
+              "period_end": "2024-09-28",
+              "provenance": {
+                "provider": "sec",
+                "cik": "0000320193",
+                "derived": true,
+                "formula": "(revenue / prior_revenue - 1) * 100",
+                "inputs": [
+                  {
+                    "metric": "revenue",
+                    "value": "391035000000",
+                    "unit": "USD",
+                    "period_start": "2023-10-01",
+                    "period_end": "2024-09-28",
+                    "provenance": {
+                      "provider": "sec",
+                      "cik": "0000320193",
+                      "taxonomy": "us-gaap",
+                      "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+                      "form": "10-K",
+                      "accession": "0000320193-26-000026",
+                      "filed": "2026-11-03",
+                      "period_start": "2023-10-01",
+                      "period_end": "2024-09-28",
+                      "unit": "USD",
+                      "derived": false,
+                      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.html"
+                    }
+                  },
+                  {
+                    "metric": "revenue",
+                    "value": "383285000000",
+                    "unit": "USD",
+                    "period_start": "2022-09-25",
+                    "period_end": "2023-09-30",
+                    "provenance": {
+                      "provider": "sec",
+                      "cik": "0000320193",
+                      "taxonomy": "us-gaap",
+                      "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+                      "form": "10-K",
+                      "accession": "0000320193-25-000079",
+                      "filed": "2025-10-31",
+                      "period_start": "2022-09-25",
+                      "period_end": "2023-09-30",
+                      "unit": "USD",
+                      "derived": false,
+                      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/0000320193-25-000079-index.html"
+                    }
+                  }
+                ],
+                "fiscal_year": 2024,
+                "annual_start": "2023-10-01"
+              }
+            },
+            "cash_flow_growth": {
+              "metric": "cash_flow_growth",
+              "value": "6.97556607",
+              "unit": "percent",
+              "period_start": "2023-10-01",
+              "period_end": "2024-09-28",
+              "provenance": {
+                "provider": "sec",
+                "cik": "0000320193",
+                "derived": true,
+                "formula": "(operating_cash_flow / prior_operating_cash_flow - 1) * 100",
+                "inputs": [
+                  {
+                    "metric": "operating_cash_flow",
+                    "value": "118254000000",
+                    "unit": "USD",
+                    "period_start": "2023-10-01",
+                    "period_end": "2024-09-28",
+                    "provenance": {
+                      "provider": "sec",
+                      "cik": "0000320193",
+                      "taxonomy": "us-gaap",
+                      "concept": "NetCashProvidedByUsedInOperatingActivities",
+                      "form": "10-K",
+                      "accession": "0000320193-26-000026",
+                      "filed": "2026-11-03",
+                      "period_start": "2023-10-01",
+                      "period_end": "2024-09-28",
+                      "unit": "USD",
+                      "derived": false,
+                      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.html"
+                    }
+                  },
+                  {
+                    "metric": "operating_cash_flow",
+                    "value": "110543000000",
+                    "unit": "USD",
+                    "period_start": "2022-09-25",
+                    "period_end": "2023-09-30",
+                    "provenance": {
+                      "provider": "sec",
+                      "cik": "0000320193",
+                      "taxonomy": "us-gaap",
+                      "concept": "NetCashProvidedByUsedInOperatingActivities",
+                      "form": "10-K",
+                      "accession": "0000320193-25-000079",
+                      "filed": "2025-10-31",
+                      "period_start": "2022-09-25",
+                      "period_end": "2023-09-30",
+                      "unit": "USD",
+                      "derived": false,
+                      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/0000320193-25-000079-index.html"
+                    }
+                  }
+                ],
+                "fiscal_year": 2024,
+                "annual_start": "2023-10-01"
+              }
+            },
+            "return_on_assets": {
+              "metric": "return_on_assets",
+              "value": "26.12620773",
+              "unit": "percent",
+              "period_start": "2023-10-01",
+              "period_end": "2024-09-28",
+              "provenance": {
+                "provider": "sec",
+                "cik": "0000320193",
+                "derived": true,
+                "formula": "net_income / average_assets * 100",
+                "inputs": [
+                  {
+                    "metric": "net_income",
+                    "value": "93736000000",
+                    "unit": "USD",
+                    "period_start": "2023-10-01",
+                    "period_end": "2024-09-28",
+                    "provenance": {
+                      "provider": "sec",
+                      "cik": "0000320193",
+                      "taxonomy": "us-gaap",
+                      "concept": "NetIncomeLoss",
+                      "form": "10-K",
+                      "accession": "0000320193-26-000026",
+                      "filed": "2026-11-03",
+                      "period_start": "2023-10-01",
+                      "period_end": "2024-09-28",
+                      "unit": "USD",
+                      "derived": false,
+                      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.html"
+                    }
+                  },
+                  {
+                    "metric": "assets",
+                    "value": "364980000000",
+                    "unit": "USD",
+                    "period_start": null,
+                    "period_end": "2024-09-28",
+                    "provenance": {
+                      "provider": "sec",
+                      "cik": "0000320193",
+                      "taxonomy": "us-gaap",
+                      "concept": "Assets",
+                      "form": "10-K",
+                      "accession": "0000320193-25-000079",
+                      "filed": "2025-10-31",
+                      "period_start": null,
+                      "period_end": "2024-09-28",
+                      "unit": "USD",
+                      "derived": false,
+                      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/0000320193-25-000079-index.html"
+                    }
+                  },
+                  {
+                    "metric": "assets",
+                    "value": "352583000000",
+                    "unit": "USD",
+                    "period_start": null,
+                    "period_end": "2023-09-30",
+                    "provenance": {
+                      "provider": "sec",
+                      "cik": "0000320193",
+                      "taxonomy": "us-gaap",
+                      "concept": "Assets",
+                      "form": "10-K",
+                      "accession": "0000320193-24-000123",
+                      "filed": "2024-11-01",
+                      "period_start": null,
+                      "period_end": "2023-09-30",
+                      "unit": "USD",
+                      "derived": false,
+                      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/0000320193-24-000123-index.html"
+                    }
+                  }
+                ],
+                "fiscal_year": 2024,
+                "annual_start": "2023-10-01"
+              }
+            }
+          }
+        },
+        {
+          "fiscal_year": 2025,
+          "period_start": "2024-09-29",
+          "period_end": "2025-09-27",
+          "values": {
+            "revenue": {
+              "metric": "revenue",
+              "value": "416161000000.00000000",
+              "unit": "USD",
+              "period_start": "2024-09-29",
+              "period_end": "2025-09-27",
+              "provenance": {
+                "provider": "sec",
+                "cik": "0000320193",
+                "taxonomy": "us-gaap",
+                "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+                "form": "10-K",
+                "accession": "0000320193-26-000026",
+                "filed": "2026-11-03",
+                "period_start": "2024-09-29",
+                "period_end": "2025-09-27",
+                "unit": "USD",
+                "derived": false,
+                "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.html",
+                "fiscal_year": 2025,
+                "annual_start": "2024-09-29"
+              }
+            },
+            "net_income": {
+              "metric": "net_income",
+              "value": "112010000000.00000000",
+              "unit": "USD",
+              "period_start": "2024-09-29",
+              "period_end": "2025-09-27",
+              "provenance": {
+                "provider": "sec",
+                "cik": "0000320193",
+                "taxonomy": "us-gaap",
+                "concept": "NetIncomeLoss",
+                "form": "10-K",
+                "accession": "0000320193-26-000026",
+                "filed": "2026-11-03",
+                "period_start": "2024-09-29",
+                "period_end": "2025-09-27",
+                "unit": "USD",
+                "derived": false,
+                "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.html",
+                "fiscal_year": 2025,
+                "annual_start": "2024-09-29"
+              }
+            },
+            "operating_income": {
+              "metric": "operating_income",
+              "value": "133050000000.00000000",
+              "unit": "USD",
+              "period_start": "2024-09-29",
+              "period_end": "2025-09-27",
+              "provenance": {
+                "provider": "sec",
+                "cik": "0000320193",
+                "taxonomy": "us-gaap",
+                "concept": "OperatingIncomeLoss",
+                "form": "10-K",
+                "accession": "0000320193-26-000026",
+                "filed": "2026-11-03",
+                "period_start": "2024-09-29",
+                "period_end": "2025-09-27",
+                "unit": "USD",
+                "derived": false,
+                "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.html",
+                "fiscal_year": 2025,
+                "annual_start": "2024-09-29"
+              }
+            },
+            "operating_cash_flow": {
+              "metric": "operating_cash_flow",
+              "value": "111482000000.00000000",
+              "unit": "USD",
+              "period_start": "2024-09-29",
+              "period_end": "2025-09-27",
+              "provenance": {
+                "provider": "sec",
+                "cik": "0000320193",
+                "taxonomy": "us-gaap",
+                "concept": "NetCashProvidedByUsedInOperatingActivities",
+                "form": "10-K",
+                "accession": "0000320193-26-000026",
+                "filed": "2026-11-03",
+                "period_start": "2024-09-29",
+                "period_end": "2025-09-27",
+                "unit": "USD",
+                "derived": false,
+                "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.html",
+                "fiscal_year": 2025,
+                "annual_start": "2024-09-29"
+              }
+            },
+            "capital_expenditures": {
+              "metric": "capital_expenditures",
+              "value": "12715000000.00000000",
+              "unit": "USD",
+              "period_start": "2024-09-29",
+              "period_end": "2025-09-27",
+              "provenance": {
+                "provider": "sec",
+                "cik": "0000320193",
+                "taxonomy": "us-gaap",
+                "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
+                "form": "10-K",
+                "accession": "0000320193-26-000026",
+                "filed": "2026-11-03",
+                "period_start": "2024-09-29",
+                "period_end": "2025-09-27",
+                "unit": "USD",
+                "derived": false,
+                "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.html",
+                "fiscal_year": 2025,
+                "annual_start": "2024-09-29"
+              }
+            },
+            "assets": {
+              "metric": "assets",
+              "value": "359241000000.00000000",
+              "unit": "USD",
+              "period_start": null,
+              "period_end": "2025-09-27",
+              "provenance": {
+                "provider": "sec",
+                "cik": "0000320193",
+                "taxonomy": "us-gaap",
+                "concept": "Assets",
+                "form": "10-K",
+                "accession": "0000320193-26-000026",
+                "filed": "2026-11-03",
+                "period_start": null,
+                "period_end": "2025-09-27",
+                "unit": "USD",
+                "derived": false,
+                "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.html",
+                "fiscal_year": 2025,
+                "annual_start": "2024-09-29"
+              }
+            },
+            "liabilities": {
+              "metric": "liabilities",
+              "value": "285508000000.00000000",
+              "unit": "USD",
+              "period_start": null,
+              "period_end": "2025-09-27",
+              "provenance": {
+                "provider": "sec",
+                "cik": "0000320193",
+                "taxonomy": "us-gaap",
+                "concept": "Liabilities",
+                "form": "10-K",
+                "accession": "0000320193-26-000026",
+                "filed": "2026-11-03",
+                "period_start": null,
+                "period_end": "2025-09-27",
+                "unit": "USD",
+                "derived": false,
+                "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.html",
+                "fiscal_year": 2025,
+                "annual_start": "2024-09-29"
+              }
+            },
+            "equity": {
+              "metric": "equity",
+              "value": "73733000000.00000000",
+              "unit": "USD",
+              "period_start": null,
+              "period_end": "2025-09-27",
+              "provenance": {
+                "provider": "sec",
+                "cik": "0000320193",
+                "taxonomy": "us-gaap",
+                "concept": "StockholdersEquity",
+                "form": "10-K",
+                "accession": "0000320193-26-000026",
+                "filed": "2026-11-03",
+                "period_start": null,
+                "period_end": "2025-09-27",
+                "unit": "USD",
+                "derived": false,
+                "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.html",
+                "fiscal_year": 2025,
+                "annual_start": "2024-09-29"
+              }
+            },
+            "net_margin": {
+              "metric": "net_margin",
+              "value": "26.91506412",
+              "unit": "percent",
+              "period_start": "2024-09-29",
+              "period_end": "2025-09-27",
+              "provenance": {
+                "provider": "sec",
+                "cik": "0000320193",
+                "derived": true,
+                "formula": "net_income / revenue * 100",
+                "inputs": [
+                  {
+                    "metric": "net_income",
+                    "value": "112010000000",
+                    "unit": "USD",
+                    "period_start": "2024-09-29",
+                    "period_end": "2025-09-27",
+                    "provenance": {
+                      "provider": "sec",
+                      "cik": "0000320193",
+                      "taxonomy": "us-gaap",
+                      "concept": "NetIncomeLoss",
+                      "form": "10-K",
+                      "accession": "0000320193-26-000026",
+                      "filed": "2026-11-03",
+                      "period_start": "2024-09-29",
+                      "period_end": "2025-09-27",
+                      "unit": "USD",
+                      "derived": false,
+                      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.html"
+                    }
+                  },
+                  {
+                    "metric": "revenue",
+                    "value": "416161000000",
+                    "unit": "USD",
+                    "period_start": "2024-09-29",
+                    "period_end": "2025-09-27",
+                    "provenance": {
+                      "provider": "sec",
+                      "cik": "0000320193",
+                      "taxonomy": "us-gaap",
+                      "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+                      "form": "10-K",
+                      "accession": "0000320193-26-000026",
+                      "filed": "2026-11-03",
+                      "period_start": "2024-09-29",
+                      "period_end": "2025-09-27",
+                      "unit": "USD",
+                      "derived": false,
+                      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.html"
+                    }
+                  }
+                ],
+                "fiscal_year": 2025,
+                "annual_start": "2024-09-29"
+              }
+            },
+            "operating_margin": {
+              "metric": "operating_margin",
+              "value": "31.97079976",
+              "unit": "percent",
+              "period_start": "2024-09-29",
+              "period_end": "2025-09-27",
+              "provenance": {
+                "provider": "sec",
+                "cik": "0000320193",
+                "derived": true,
+                "formula": "operating_income / revenue * 100",
+                "inputs": [
+                  {
+                    "metric": "operating_income",
+                    "value": "133050000000",
+                    "unit": "USD",
+                    "period_start": "2024-09-29",
+                    "period_end": "2025-09-27",
+                    "provenance": {
+                      "provider": "sec",
+                      "cik": "0000320193",
+                      "taxonomy": "us-gaap",
+                      "concept": "OperatingIncomeLoss",
+                      "form": "10-K",
+                      "accession": "0000320193-26-000026",
+                      "filed": "2026-11-03",
+                      "period_start": "2024-09-29",
+                      "period_end": "2025-09-27",
+                      "unit": "USD",
+                      "derived": false,
+                      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.html"
+                    }
+                  },
+                  {
+                    "metric": "revenue",
+                    "value": "416161000000",
+                    "unit": "USD",
+                    "period_start": "2024-09-29",
+                    "period_end": "2025-09-27",
+                    "provenance": {
+                      "provider": "sec",
+                      "cik": "0000320193",
+                      "taxonomy": "us-gaap",
+                      "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+                      "form": "10-K",
+                      "accession": "0000320193-26-000026",
+                      "filed": "2026-11-03",
+                      "period_start": "2024-09-29",
+                      "period_end": "2025-09-27",
+                      "unit": "USD",
+                      "derived": false,
+                      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.html"
+                    }
+                  }
+                ],
+                "fiscal_year": 2025,
+                "annual_start": "2024-09-29"
+              }
+            },
+            "free_cash_flow": {
+              "metric": "free_cash_flow",
+              "value": "98767000000.00000000",
+              "unit": "USD",
+              "period_start": "2024-09-29",
+              "period_end": "2025-09-27",
+              "provenance": {
+                "provider": "sec",
+                "cik": "0000320193",
+                "derived": true,
+                "formula": "operating_cash_flow - capital_expenditures",
+                "inputs": [
+                  {
+                    "metric": "operating_cash_flow",
+                    "value": "111482000000",
+                    "unit": "USD",
+                    "period_start": "2024-09-29",
+                    "period_end": "2025-09-27",
+                    "provenance": {
+                      "provider": "sec",
+                      "cik": "0000320193",
+                      "taxonomy": "us-gaap",
+                      "concept": "NetCashProvidedByUsedInOperatingActivities",
+                      "form": "10-K",
+                      "accession": "0000320193-26-000026",
+                      "filed": "2026-11-03",
+                      "period_start": "2024-09-29",
+                      "period_end": "2025-09-27",
+                      "unit": "USD",
+                      "derived": false,
+                      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.html"
+                    }
+                  },
+                  {
+                    "metric": "capital_expenditures",
+                    "value": "12715000000",
+                    "unit": "USD",
+                    "period_start": "2024-09-29",
+                    "period_end": "2025-09-27",
+                    "provenance": {
+                      "provider": "sec",
+                      "cik": "0000320193",
+                      "taxonomy": "us-gaap",
+                      "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
+                      "form": "10-K",
+                      "accession": "0000320193-26-000026",
+                      "filed": "2026-11-03",
+                      "period_start": "2024-09-29",
+                      "period_end": "2025-09-27",
+                      "unit": "USD",
+                      "derived": false,
+                      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.html"
+                    }
+                  }
+                ],
+                "fiscal_year": 2025,
+                "annual_start": "2024-09-29"
+              }
+            },
+            "revenue_growth": {
+              "metric": "revenue_growth",
+              "value": "6.42551178",
+              "unit": "percent",
+              "period_start": "2024-09-29",
+              "period_end": "2025-09-27",
+              "provenance": {
+                "provider": "sec",
+                "cik": "0000320193",
+                "derived": true,
+                "formula": "(revenue / prior_revenue - 1) * 100",
+                "inputs": [
+                  {
+                    "metric": "revenue",
+                    "value": "416161000000",
+                    "unit": "USD",
+                    "period_start": "2024-09-29",
+                    "period_end": "2025-09-27",
+                    "provenance": {
+                      "provider": "sec",
+                      "cik": "0000320193",
+                      "taxonomy": "us-gaap",
+                      "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+                      "form": "10-K",
+                      "accession": "0000320193-26-000026",
+                      "filed": "2026-11-03",
+                      "period_start": "2024-09-29",
+                      "period_end": "2025-09-27",
+                      "unit": "USD",
+                      "derived": false,
+                      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.html"
+                    }
+                  },
+                  {
+                    "metric": "revenue",
+                    "value": "391035000000",
+                    "unit": "USD",
+                    "period_start": "2023-10-01",
+                    "period_end": "2024-09-28",
+                    "provenance": {
+                      "provider": "sec",
+                      "cik": "0000320193",
+                      "taxonomy": "us-gaap",
+                      "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+                      "form": "10-K",
+                      "accession": "0000320193-26-000026",
+                      "filed": "2026-11-03",
+                      "period_start": "2023-10-01",
+                      "period_end": "2024-09-28",
+                      "unit": "USD",
+                      "derived": false,
+                      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.html"
+                    }
+                  }
+                ],
+                "fiscal_year": 2025,
+                "annual_start": "2024-09-29"
+              }
+            },
+            "cash_flow_growth": {
+              "metric": "cash_flow_growth",
+              "value": "-5.72665618",
+              "unit": "percent",
+              "period_start": "2024-09-29",
+              "period_end": "2025-09-27",
+              "provenance": {
+                "provider": "sec",
+                "cik": "0000320193",
+                "derived": true,
+                "formula": "(operating_cash_flow / prior_operating_cash_flow - 1) * 100",
+                "inputs": [
+                  {
+                    "metric": "operating_cash_flow",
+                    "value": "111482000000",
+                    "unit": "USD",
+                    "period_start": "2024-09-29",
+                    "period_end": "2025-09-27",
+                    "provenance": {
+                      "provider": "sec",
+                      "cik": "0000320193",
+                      "taxonomy": "us-gaap",
+                      "concept": "NetCashProvidedByUsedInOperatingActivities",
+                      "form": "10-K",
+                      "accession": "0000320193-26-000026",
+                      "filed": "2026-11-03",
+                      "period_start": "2024-09-29",
+                      "period_end": "2025-09-27",
+                      "unit": "USD",
+                      "derived": false,
+                      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.html"
+                    }
+                  },
+                  {
+                    "metric": "operating_cash_flow",
+                    "value": "118254000000",
+                    "unit": "USD",
+                    "period_start": "2023-10-01",
+                    "period_end": "2024-09-28",
+                    "provenance": {
+                      "provider": "sec",
+                      "cik": "0000320193",
+                      "taxonomy": "us-gaap",
+                      "concept": "NetCashProvidedByUsedInOperatingActivities",
+                      "form": "10-K",
+                      "accession": "0000320193-26-000026",
+                      "filed": "2026-11-03",
+                      "period_start": "2023-10-01",
+                      "period_end": "2024-09-28",
+                      "unit": "USD",
+                      "derived": false,
+                      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.html"
+                    }
+                  }
+                ],
+                "fiscal_year": 2025,
+                "annual_start": "2024-09-29"
+              }
+            },
+            "return_on_assets": {
+              "metric": "return_on_assets",
+              "value": "30.93254683",
+              "unit": "percent",
+              "period_start": "2024-09-29",
+              "period_end": "2025-09-27",
+              "provenance": {
+                "provider": "sec",
+                "cik": "0000320193",
+                "derived": true,
+                "formula": "net_income / average_assets * 100",
+                "inputs": [
+                  {
+                    "metric": "net_income",
+                    "value": "112010000000",
+                    "unit": "USD",
+                    "period_start": "2024-09-29",
+                    "period_end": "2025-09-27",
+                    "provenance": {
+                      "provider": "sec",
+                      "cik": "0000320193",
+                      "taxonomy": "us-gaap",
+                      "concept": "NetIncomeLoss",
+                      "form": "10-K",
+                      "accession": "0000320193-26-000026",
+                      "filed": "2026-11-03",
+                      "period_start": "2024-09-29",
+                      "period_end": "2025-09-27",
+                      "unit": "USD",
+                      "derived": false,
+                      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.html"
+                    }
+                  },
+                  {
+                    "metric": "assets",
+                    "value": "359241000000",
+                    "unit": "USD",
+                    "period_start": null,
+                    "period_end": "2025-09-27",
+                    "provenance": {
+                      "provider": "sec",
+                      "cik": "0000320193",
+                      "taxonomy": "us-gaap",
+                      "concept": "Assets",
+                      "form": "10-K",
+                      "accession": "0000320193-26-000026",
+                      "filed": "2026-11-03",
+                      "period_start": null,
+                      "period_end": "2025-09-27",
+                      "unit": "USD",
+                      "derived": false,
+                      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.html"
+                    }
+                  },
+                  {
+                    "metric": "assets",
+                    "value": "364980000000",
+                    "unit": "USD",
+                    "period_start": null,
+                    "period_end": "2024-09-28",
+                    "provenance": {
+                      "provider": "sec",
+                      "cik": "0000320193",
+                      "taxonomy": "us-gaap",
+                      "concept": "Assets",
+                      "form": "10-K",
+                      "accession": "0000320193-25-000079",
+                      "filed": "2025-10-31",
+                      "period_start": null,
+                      "period_end": "2024-09-28",
+                      "unit": "USD",
+                      "derived": false,
+                      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/0000320193-25-000079-index.html"
+                    }
+                  }
+                ],
+                "fiscal_year": 2025,
+                "annual_start": "2024-09-29"
+              }
+            }
+          }
+        },
+        {
+          "fiscal_year": 2026,
+          "period_start": "2025-09-28",
+          "period_end": "2026-09-26",
+          "values": {
+            "revenue": {
+              "metric": "revenue",
+              "value": "478834000000.00000000",
+              "unit": "USD",
+              "period_start": "2025-09-28",
+              "period_end": "2026-09-26",
+              "provenance": {
+                "provider": "sec",
+                "cik": "0000320193",
+                "taxonomy": "us-gaap",
+                "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+                "form": "10-K",
+                "accession": "0000320193-26-000026",
+                "filed": "2026-11-03",
+                "period_start": "2025-09-28",
+                "period_end": "2026-09-26",
+                "unit": "USD",
+                "derived": false,
+                "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.html",
+                "fiscal_year": 2026,
+                "annual_start": "2025-09-28"
+              }
+            },
+            "net_income": {
+              "metric": "net_income",
+              "value": "132175000000.00000000",
+              "unit": "USD",
+              "period_start": "2025-09-28",
+              "period_end": "2026-09-26",
+              "provenance": {
+                "provider": "sec",
+                "cik": "0000320193",
+                "taxonomy": "us-gaap",
+                "concept": "NetIncomeLoss",
+                "form": "10-K",
+                "accession": "0000320193-26-000026",
+                "filed": "2026-11-03",
+                "period_start": "2025-09-28",
+                "period_end": "2026-09-26",
+                "unit": "USD",
+                "derived": false,
+                "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.html",
+                "fiscal_year": 2026,
+                "annual_start": "2025-09-28"
+              }
+            },
+            "operating_income": {
+              "metric": "operating_income",
+              "value": "158063000000.00000000",
+              "unit": "USD",
+              "period_start": "2025-09-28",
+              "period_end": "2026-09-26",
+              "provenance": {
+                "provider": "sec",
+                "cik": "0000320193",
+                "taxonomy": "us-gaap",
+                "concept": "OperatingIncomeLoss",
+                "form": "10-K",
+                "accession": "0000320193-26-000026",
+                "filed": "2026-11-03",
+                "period_start": "2025-09-28",
+                "period_end": "2026-09-26",
+                "unit": "USD",
+                "derived": false,
+                "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.html",
+                "fiscal_year": 2026,
+                "annual_start": "2025-09-28"
+              }
+            },
+            "operating_cash_flow": {
+              "metric": "operating_cash_flow",
+              "value": "145097000000.00000000",
+              "unit": "USD",
+              "period_start": "2025-09-28",
+              "period_end": "2026-09-26",
+              "provenance": {
+                "provider": "sec",
+                "cik": "0000320193",
+                "taxonomy": "us-gaap",
+                "concept": "NetCashProvidedByUsedInOperatingActivities",
+                "form": "10-K",
+                "accession": "0000320193-26-000026",
+                "filed": "2026-11-03",
+                "period_start": "2025-09-28",
+                "period_end": "2026-09-26",
+                "unit": "USD",
+                "derived": false,
+                "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.html",
+                "fiscal_year": 2026,
+                "annual_start": "2025-09-28"
+              }
+            },
+            "capital_expenditures": {
+              "metric": "capital_expenditures",
+              "value": "9041000000.00000000",
+              "unit": "USD",
+              "period_start": "2025-09-28",
+              "period_end": "2026-09-26",
+              "provenance": {
+                "provider": "sec",
+                "cik": "0000320193",
+                "taxonomy": "us-gaap",
+                "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
+                "form": "10-K",
+                "accession": "0000320193-26-000026",
+                "filed": "2026-11-03",
+                "period_start": "2025-09-28",
+                "period_end": "2026-09-26",
+                "unit": "USD",
+                "derived": false,
+                "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.html",
+                "fiscal_year": 2026,
+                "annual_start": "2025-09-28"
+              }
+            },
+            "assets": {
+              "metric": "assets",
+              "value": "404548000000.00000000",
+              "unit": "USD",
+              "period_start": null,
+              "period_end": "2026-09-26",
+              "provenance": {
+                "provider": "sec",
+                "cik": "0000320193",
+                "taxonomy": "us-gaap",
+                "concept": "Assets",
+                "form": "10-K",
+                "accession": "0000320193-26-000026",
+                "filed": "2026-11-03",
+                "period_start": null,
+                "period_end": "2026-09-26",
+                "unit": "USD",
+                "derived": false,
+                "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.html",
+                "fiscal_year": 2026,
+                "annual_start": "2025-09-28"
+              }
+            },
+            "liabilities": {
+              "metric": "liabilities",
+              "value": "292455000000.00000000",
+              "unit": "USD",
+              "period_start": null,
+              "period_end": "2026-09-26",
+              "provenance": {
+                "provider": "sec",
+                "cik": "0000320193",
+                "taxonomy": "us-gaap",
+                "concept": "Liabilities",
+                "form": "10-K",
+                "accession": "0000320193-26-000026",
+                "filed": "2026-11-03",
+                "period_start": null,
+                "period_end": "2026-09-26",
+                "unit": "USD",
+                "derived": false,
+                "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.html",
+                "fiscal_year": 2026,
+                "annual_start": "2025-09-28"
+              }
+            },
+            "equity": {
+              "metric": "equity",
+              "value": "112093000000.00000000",
+              "unit": "USD",
+              "period_start": null,
+              "period_end": "2026-09-26",
+              "provenance": {
+                "provider": "sec",
+                "cik": "0000320193",
+                "taxonomy": "us-gaap",
+                "concept": "StockholdersEquity",
+                "form": "10-K",
+                "accession": "0000320193-26-000026",
+                "filed": "2026-11-03",
+                "period_start": null,
+                "period_end": "2026-09-26",
+                "unit": "USD",
+                "derived": false,
+                "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.html",
+                "fiscal_year": 2026,
+                "annual_start": "2025-09-28"
+              }
+            },
+            "net_margin": {
+              "metric": "net_margin",
+              "value": "27.60351186",
+              "unit": "percent",
+              "period_start": "2025-09-28",
+              "period_end": "2026-09-26",
+              "provenance": {
+                "provider": "sec",
+                "cik": "0000320193",
+                "derived": true,
+                "formula": "net_income / revenue * 100",
+                "inputs": [
+                  {
+                    "metric": "net_income",
+                    "value": "132175000000",
+                    "unit": "USD",
+                    "period_start": "2025-09-28",
+                    "period_end": "2026-09-26",
+                    "provenance": {
+                      "provider": "sec",
+                      "cik": "0000320193",
+                      "taxonomy": "us-gaap",
+                      "concept": "NetIncomeLoss",
+                      "form": "10-K",
+                      "accession": "0000320193-26-000026",
+                      "filed": "2026-11-03",
+                      "period_start": "2025-09-28",
+                      "period_end": "2026-09-26",
+                      "unit": "USD",
+                      "derived": false,
+                      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.html"
+                    }
+                  },
+                  {
+                    "metric": "revenue",
+                    "value": "478834000000",
+                    "unit": "USD",
+                    "period_start": "2025-09-28",
+                    "period_end": "2026-09-26",
+                    "provenance": {
+                      "provider": "sec",
+                      "cik": "0000320193",
+                      "taxonomy": "us-gaap",
+                      "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+                      "form": "10-K",
+                      "accession": "0000320193-26-000026",
+                      "filed": "2026-11-03",
+                      "period_start": "2025-09-28",
+                      "period_end": "2026-09-26",
+                      "unit": "USD",
+                      "derived": false,
+                      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.html"
+                    }
+                  }
+                ],
+                "fiscal_year": 2026,
+                "annual_start": "2025-09-28"
+              }
+            },
+            "operating_margin": {
+              "metric": "operating_margin",
+              "value": "33.00997841",
+              "unit": "percent",
+              "period_start": "2025-09-28",
+              "period_end": "2026-09-26",
+              "provenance": {
+                "provider": "sec",
+                "cik": "0000320193",
+                "derived": true,
+                "formula": "operating_income / revenue * 100",
+                "inputs": [
+                  {
+                    "metric": "operating_income",
+                    "value": "158063000000",
+                    "unit": "USD",
+                    "period_start": "2025-09-28",
+                    "period_end": "2026-09-26",
+                    "provenance": {
+                      "provider": "sec",
+                      "cik": "0000320193",
+                      "taxonomy": "us-gaap",
+                      "concept": "OperatingIncomeLoss",
+                      "form": "10-K",
+                      "accession": "0000320193-26-000026",
+                      "filed": "2026-11-03",
+                      "period_start": "2025-09-28",
+                      "period_end": "2026-09-26",
+                      "unit": "USD",
+                      "derived": false,
+                      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.html"
+                    }
+                  },
+                  {
+                    "metric": "revenue",
+                    "value": "478834000000",
+                    "unit": "USD",
+                    "period_start": "2025-09-28",
+                    "period_end": "2026-09-26",
+                    "provenance": {
+                      "provider": "sec",
+                      "cik": "0000320193",
+                      "taxonomy": "us-gaap",
+                      "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+                      "form": "10-K",
+                      "accession": "0000320193-26-000026",
+                      "filed": "2026-11-03",
+                      "period_start": "2025-09-28",
+                      "period_end": "2026-09-26",
+                      "unit": "USD",
+                      "derived": false,
+                      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.html"
+                    }
+                  }
+                ],
+                "fiscal_year": 2026,
+                "annual_start": "2025-09-28"
+              }
+            },
+            "free_cash_flow": {
+              "metric": "free_cash_flow",
+              "value": "136056000000.00000000",
+              "unit": "USD",
+              "period_start": "2025-09-28",
+              "period_end": "2026-09-26",
+              "provenance": {
+                "provider": "sec",
+                "cik": "0000320193",
+                "derived": true,
+                "formula": "operating_cash_flow - capital_expenditures",
+                "inputs": [
+                  {
+                    "metric": "operating_cash_flow",
+                    "value": "145097000000",
+                    "unit": "USD",
+                    "period_start": "2025-09-28",
+                    "period_end": "2026-09-26",
+                    "provenance": {
+                      "provider": "sec",
+                      "cik": "0000320193",
+                      "taxonomy": "us-gaap",
+                      "concept": "NetCashProvidedByUsedInOperatingActivities",
+                      "form": "10-K",
+                      "accession": "0000320193-26-000026",
+                      "filed": "2026-11-03",
+                      "period_start": "2025-09-28",
+                      "period_end": "2026-09-26",
+                      "unit": "USD",
+                      "derived": false,
+                      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.html"
+                    }
+                  },
+                  {
+                    "metric": "capital_expenditures",
+                    "value": "9041000000",
+                    "unit": "USD",
+                    "period_start": "2025-09-28",
+                    "period_end": "2026-09-26",
+                    "provenance": {
+                      "provider": "sec",
+                      "cik": "0000320193",
+                      "taxonomy": "us-gaap",
+                      "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
+                      "form": "10-K",
+                      "accession": "0000320193-26-000026",
+                      "filed": "2026-11-03",
+                      "period_start": "2025-09-28",
+                      "period_end": "2026-09-26",
+                      "unit": "USD",
+                      "derived": false,
+                      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.html"
+                    }
+                  }
+                ],
+                "fiscal_year": 2026,
+                "annual_start": "2025-09-28"
+              }
+            },
+            "revenue_growth": {
+              "metric": "revenue_growth",
+              "value": "15.05979657",
+              "unit": "percent",
+              "period_start": "2025-09-28",
+              "period_end": "2026-09-26",
+              "provenance": {
+                "provider": "sec",
+                "cik": "0000320193",
+                "derived": true,
+                "formula": "(revenue / prior_revenue - 1) * 100",
+                "inputs": [
+                  {
+                    "metric": "revenue",
+                    "value": "478834000000",
+                    "unit": "USD",
+                    "period_start": "2025-09-28",
+                    "period_end": "2026-09-26",
+                    "provenance": {
+                      "provider": "sec",
+                      "cik": "0000320193",
+                      "taxonomy": "us-gaap",
+                      "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+                      "form": "10-K",
+                      "accession": "0000320193-26-000026",
+                      "filed": "2026-11-03",
+                      "period_start": "2025-09-28",
+                      "period_end": "2026-09-26",
+                      "unit": "USD",
+                      "derived": false,
+                      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.html"
+                    }
+                  },
+                  {
+                    "metric": "revenue",
+                    "value": "416161000000",
+                    "unit": "USD",
+                    "period_start": "2024-09-29",
+                    "period_end": "2025-09-27",
+                    "provenance": {
+                      "provider": "sec",
+                      "cik": "0000320193",
+                      "taxonomy": "us-gaap",
+                      "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+                      "form": "10-K",
+                      "accession": "0000320193-26-000026",
+                      "filed": "2026-11-03",
+                      "period_start": "2024-09-29",
+                      "period_end": "2025-09-27",
+                      "unit": "USD",
+                      "derived": false,
+                      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.html"
+                    }
+                  }
+                ],
+                "fiscal_year": 2026,
+                "annual_start": "2025-09-28"
+              }
+            },
+            "cash_flow_growth": {
+              "metric": "cash_flow_growth",
+              "value": "30.15284979",
+              "unit": "percent",
+              "period_start": "2025-09-28",
+              "period_end": "2026-09-26",
+              "provenance": {
+                "provider": "sec",
+                "cik": "0000320193",
+                "derived": true,
+                "formula": "(operating_cash_flow / prior_operating_cash_flow - 1) * 100",
+                "inputs": [
+                  {
+                    "metric": "operating_cash_flow",
+                    "value": "145097000000",
+                    "unit": "USD",
+                    "period_start": "2025-09-28",
+                    "period_end": "2026-09-26",
+                    "provenance": {
+                      "provider": "sec",
+                      "cik": "0000320193",
+                      "taxonomy": "us-gaap",
+                      "concept": "NetCashProvidedByUsedInOperatingActivities",
+                      "form": "10-K",
+                      "accession": "0000320193-26-000026",
+                      "filed": "2026-11-03",
+                      "period_start": "2025-09-28",
+                      "period_end": "2026-09-26",
+                      "unit": "USD",
+                      "derived": false,
+                      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.html"
+                    }
+                  },
+                  {
+                    "metric": "operating_cash_flow",
+                    "value": "111482000000",
+                    "unit": "USD",
+                    "period_start": "2024-09-29",
+                    "period_end": "2025-09-27",
+                    "provenance": {
+                      "provider": "sec",
+                      "cik": "0000320193",
+                      "taxonomy": "us-gaap",
+                      "concept": "NetCashProvidedByUsedInOperatingActivities",
+                      "form": "10-K",
+                      "accession": "0000320193-26-000026",
+                      "filed": "2026-11-03",
+                      "period_start": "2024-09-29",
+                      "period_end": "2025-09-27",
+                      "unit": "USD",
+                      "derived": false,
+                      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.html"
+                    }
+                  }
+                ],
+                "fiscal_year": 2026,
+                "annual_start": "2025-09-28"
+              }
+            },
+            "return_on_assets": {
+              "metric": "return_on_assets",
+              "value": "34.61034396",
+              "unit": "percent",
+              "period_start": "2025-09-28",
+              "period_end": "2026-09-26",
+              "provenance": {
+                "provider": "sec",
+                "cik": "0000320193",
+                "derived": true,
+                "formula": "net_income / average_assets * 100",
+                "inputs": [
+                  {
+                    "metric": "net_income",
+                    "value": "132175000000",
+                    "unit": "USD",
+                    "period_start": "2025-09-28",
+                    "period_end": "2026-09-26",
+                    "provenance": {
+                      "provider": "sec",
+                      "cik": "0000320193",
+                      "taxonomy": "us-gaap",
+                      "concept": "NetIncomeLoss",
+                      "form": "10-K",
+                      "accession": "0000320193-26-000026",
+                      "filed": "2026-11-03",
+                      "period_start": "2025-09-28",
+                      "period_end": "2026-09-26",
+                      "unit": "USD",
+                      "derived": false,
+                      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.html"
+                    }
+                  },
+                  {
+                    "metric": "assets",
+                    "value": "404548000000",
+                    "unit": "USD",
+                    "period_start": null,
+                    "period_end": "2026-09-26",
+                    "provenance": {
+                      "provider": "sec",
+                      "cik": "0000320193",
+                      "taxonomy": "us-gaap",
+                      "concept": "Assets",
+                      "form": "10-K",
+                      "accession": "0000320193-26-000026",
+                      "filed": "2026-11-03",
+                      "period_start": null,
+                      "period_end": "2026-09-26",
+                      "unit": "USD",
+                      "derived": false,
+                      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.html"
+                    }
+                  },
+                  {
+                    "metric": "assets",
+                    "value": "359241000000",
+                    "unit": "USD",
+                    "period_start": null,
+                    "period_end": "2025-09-27",
+                    "provenance": {
+                      "provider": "sec",
+                      "cik": "0000320193",
+                      "taxonomy": "us-gaap",
+                      "concept": "Assets",
+                      "form": "10-K",
+                      "accession": "0000320193-26-000026",
+                      "filed": "2026-11-03",
+                      "period_start": null,
+                      "period_end": "2025-09-27",
+                      "unit": "USD",
+                      "derived": false,
+                      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.html"
+                    }
+                  }
+                ],
+                "fiscal_year": 2026,
+                "annual_start": "2025-09-28"
+              }
+            }
+          }
+        }
+      ],
+      "fetched_at": "2026-11-26T17:57:16.152956",
+      "stale": false,
+      "warning": null
+    },
+    {
+      "company": {
+        "id": "bc051c36-9574-4967-9d7f-583276be2c7e",
+        "cik": "0000789019",
+        "ticker": "MSFT",
+        "name": "MICROSOFT CORP",
+        "exchange": "Nasdaq",
+        "country": null,
+        "industry": "Services-Prepackaged Software",
+        "provider": "sec"
+      },
+      "periods": [
+        {
+          "fiscal_year": 2024,
+          "period_start": "2023-07-01",
+          "period_end": "2024-06-30",
+          "values": {
+            "revenue": {
+              "metric": "revenue",
+              "value": "245122000000.00000000",
+              "unit": "USD",
+              "period_start": "2023-07-01",
+              "period_end": "2024-06-30",
+              "provenance": {
+                "provider": "sec",
+                "cik": "0000789019",
+                "taxonomy": "us-gaap",
+                "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+                "form": "10-K",
+                "accession": "0001193125-26-323660",
+                "filed": "2026-07-29",
+                "period_start": "2023-07-01",
+                "period_end": "2024-06-30",
+                "unit": "USD",
+                "derived": false,
+                "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/0001193125-26-323660-index.html",
+                "fiscal_year": 2024,
+                "annual_start": "2023-07-01"
+              }
+            },
+            "net_income": {
+              "metric": "net_income",
+              "value": "88136000000.00000000",
+              "unit": "USD",
+              "period_start": "2023-07-01",
+              "period_end": "2024-06-30",
+              "provenance": {
+                "provider": "sec",
+                "cik": "0000789019",
+                "taxonomy": "us-gaap",
+                "concept": "NetIncomeLoss",
+                "form": "10-K",
+                "accession": "0001193125-26-323660",
+                "filed": "2026-07-29",
+                "period_start": "2023-07-01",
+                "period_end": "2024-06-30",
+                "unit": "USD",
+                "derived": false,
+                "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/0001193125-26-323660-index.html",
+                "fiscal_year": 2024,
+                "annual_start": "2023-07-01"
+              }
+            },
+            "operating_income": {
+              "metric": "operating_income",
+              "value": "109433000000.00000000",
+              "unit": "USD",
+              "period_start": "2023-07-01",
+              "period_end": "2024-06-30",
+              "provenance": {
+                "provider": "sec",
+                "cik": "0000789019",
+                "taxonomy": "us-gaap",
+                "concept": "OperatingIncomeLoss",
+                "form": "10-K",
+                "accession": "0001193125-26-323660",
+                "filed": "2026-07-29",
+                "period_start": "2023-07-01",
+                "period_end": "2024-06-30",
+                "unit": "USD",
+                "derived": false,
+                "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/0001193125-26-323660-index.html",
+                "fiscal_year": 2024,
+                "annual_start": "2023-07-01"
+              }
+            },
+            "operating_cash_flow": {
+              "metric": "operating_cash_flow",
+              "value": "118548000000.00000000",
+              "unit": "USD",
+              "period_start": "2023-07-01",
+              "period_end": "2024-06-30",
+              "provenance": {
+                "provider": "sec",
+                "cik": "0000789019",
+                "taxonomy": "us-gaap",
+                "concept": "NetCashProvidedByUsedInOperatingActivities",
+                "form": "10-K",
+                "accession": "0001193125-26-323660",
+                "filed": "2026-07-29",
+                "period_start": "2023-07-01",
+                "period_end": "2024-06-30",
+                "unit": "USD",
+                "derived": false,
+                "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/0001193125-26-323660-index.html",
+                "fiscal_year": 2024,
+                "annual_start": "2023-07-01"
+              }
+            },
+            "capital_expenditures": {
+              "metric": "capital_expenditures",
+              "value": "44477000000.00000000",
+              "unit": "USD",
+              "period_start": "2023-07-01",
+              "period_end": "2024-06-30",
+              "provenance": {
+                "provider": "sec",
+                "cik": "0000789019",
+                "taxonomy": "us-gaap",
+                "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
+                "form": "10-K",
+                "accession": "0001193125-26-323660",
+                "filed": "2026-07-29",
+                "period_start": "2023-07-01",
+                "period_end": "2024-06-30",
+                "unit": "USD",
+                "derived": false,
+                "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/0001193125-26-323660-index.html",
+                "fiscal_year": 2024,
+                "annual_start": "2023-07-01"
+              }
+            },
+            "assets": {
+              "metric": "assets",
+              "value": "512163000000.00000000",
+              "unit": "USD",
+              "period_start": null,
+              "period_end": "2024-06-30",
+              "provenance": {
+                "provider": "sec",
+                "cik": "0000789019",
+                "taxonomy": "us-gaap",
+                "concept": "Assets",
+                "form": "10-K",
+                "accession": "0000950170-25-100235",
+                "filed": "2025-07-30",
+                "period_start": null,
+                "period_end": "2024-06-30",
+                "unit": "USD",
+                "derived": false,
+                "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/0000950170-25-100235-index.html",
+                "fiscal_year": 2024,
+                "annual_start": "2023-07-01"
+              }
+            },
+            "liabilities": {
+              "metric": "liabilities",
+              "value": "243686000000.00000000",
+              "unit": "USD",
+              "period_start": null,
+              "period_end": "2024-06-30",
+              "provenance": {
+                "provider": "sec",
+                "cik": "0000789019",
+                "taxonomy": "us-gaap",
+                "concept": "Liabilities",
+                "form": "10-K",
+                "accession": "0000950170-25-100235",
+                "filed": "2025-07-30",
+                "period_start": null,
+                "period_end": "2024-06-30",
+                "unit": "USD",
+                "derived": false,
+                "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/0000950170-25-100235-index.html",
+                "fiscal_year": 2024,
+                "annual_start": "2023-07-01"
+              }
+            },
+            "equity": {
+              "metric": "equity",
+              "value": "268477000000.00000000",
+              "unit": "USD",
+              "period_start": null,
+              "period_end": "2024-06-30",
+              "provenance": {
+                "provider": "sec",
+                "cik": "0000789019",
+                "taxonomy": "us-gaap",
+                "concept": "StockholdersEquity",
+                "form": "10-K",
+                "accession": "0001193125-26-323660",
+                "filed": "2026-07-29",
+                "period_start": null,
+                "period_end": "2024-06-30",
+                "unit": "USD",
+                "derived": false,
+                "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/0001193125-26-323660-index.html",
+                "fiscal_year": 2024,
+                "annual_start": "2023-07-01"
+              }
+            },
+            "net_margin": {
+              "metric": "net_margin",
+              "value": "35.95597294",
+              "unit": "percent",
+              "period_start": "2023-07-01",
+              "period_end": "2024-06-30",
+              "provenance": {
+                "provider": "sec",
+                "cik": "0000789019",
+                "derived": true,
+                "formula": "net_income / revenue * 100",
+                "inputs": [
+                  {
+                    "metric": "net_income",
+                    "value": "88136000000",
+                    "unit": "USD",
+                    "period_start": "2023-07-01",
+                    "period_end": "2024-06-30",
+                    "provenance": {
+                      "provider": "sec",
+                      "cik": "0000789019",
+                      "taxonomy": "us-gaap",
+                      "concept": "NetIncomeLoss",
+                      "form": "10-K",
+                      "accession": "0001193125-26-323660",
+                      "filed": "2026-07-29",
+                      "period_start": "2023-07-01",
+                      "period_end": "2024-06-30",
+                      "unit": "USD",
+                      "derived": false,
+                      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/0001193125-26-323660-index.html"
+                    }
+                  },
+                  {
+                    "metric": "revenue",
+                    "value": "245122000000",
+                    "unit": "USD",
+                    "period_start": "2023-07-01",
+                    "period_end": "2024-06-30",
+                    "provenance": {
+                      "provider": "sec",
+                      "cik": "0000789019",
+                      "taxonomy": "us-gaap",
+                      "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+                      "form": "10-K",
+                      "accession": "0001193125-26-323660",
+                      "filed": "2026-07-29",
+                      "period_start": "2023-07-01",
+                      "period_end": "2024-06-30",
+                      "unit": "USD",
+                      "derived": false,
+                      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/0001193125-26-323660-index.html"
+                    }
+                  }
+                ],
+                "fiscal_year": 2024,
+                "annual_start": "2023-07-01"
+              }
+            },
+            "operating_margin": {
+              "metric": "operating_margin",
+              "value": "44.64429957",
+              "unit": "percent",
+              "period_start": "2023-07-01",
+              "period_end": "2024-06-30",
+              "provenance": {
+                "provider": "sec",
+                "cik": "0000789019",
+                "derived": true,
+                "formula": "operating_income / revenue * 100",
+                "inputs": [
+                  {
+                    "metric": "operating_income",
+                    "value": "109433000000",
+                    "unit": "USD",
+                    "period_start": "2023-07-01",
+                    "period_end": "2024-06-30",
+                    "provenance": {
+                      "provider": "sec",
+                      "cik": "0000789019",
+                      "taxonomy": "us-gaap",
+                      "concept": "OperatingIncomeLoss",
+                      "form": "10-K",
+                      "accession": "0001193125-26-323660",
+                      "filed": "2026-07-29",
+                      "period_start": "2023-07-01",
+                      "period_end": "2024-06-30",
+                      "unit": "USD",
+                      "derived": false,
+                      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/0001193125-26-323660-index.html"
+                    }
+                  },
+                  {
+                    "metric": "revenue",
+                    "value": "245122000000",
+                    "unit": "USD",
+                    "period_start": "2023-07-01",
+                    "period_end": "2024-06-30",
+                    "provenance": {
+                      "provider": "sec",
+                      "cik": "0000789019",
+                      "taxonomy": "us-gaap",
+                      "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+                      "form": "10-K",
+                      "accession": "0001193125-26-323660",
+                      "filed": "2026-07-29",
+                      "period_start": "2023-07-01",
+                      "period_end": "2024-06-30",
+                      "unit": "USD",
+                      "derived": false,
+                      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/0001193125-26-323660-index.html"
+                    }
+                  }
+                ],
+                "fiscal_year": 2024,
+                "annual_start": "2023-07-01"
+              }
+            },
+            "free_cash_flow": {
+              "metric": "free_cash_flow",
+              "value": "74071000000.00000000",
+              "unit": "USD",
+              "period_start": "2023-07-01",
+              "period_end": "2024-06-30",
+              "provenance": {
+                "provider": "sec",
+                "cik": "0000789019",
+                "derived": true,
+                "formula": "operating_cash_flow - capital_expenditures",
+                "inputs": [
+                  {
+                    "metric": "operating_cash_flow",
+                    "value": "118548000000",
+                    "unit": "USD",
+                    "period_start": "2023-07-01",
+                    "period_end": "2024-06-30",
+                    "provenance": {
+                      "provider": "sec",
+                      "cik": "0000789019",
+                      "taxonomy": "us-gaap",
+                      "concept": "NetCashProvidedByUsedInOperatingActivities",
+                      "form": "10-K",
+                      "accession": "0001193125-26-323660",
+                      "filed": "2026-07-29",
+                      "period_start": "2023-07-01",
+                      "period_end": "2024-06-30",
+                      "unit": "USD",
+                      "derived": false,
+                      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/0001193125-26-323660-index.html"
+                    }
+                  },
+                  {
+                    "metric": "capital_expenditures",
+                    "value": "44477000000",
+                    "unit": "USD",
+                    "period_start": "2023-07-01",
+                    "period_end": "2024-06-30",
+                    "provenance": {
+                      "provider": "sec",
+                      "cik": "0000789019",
+                      "taxonomy": "us-gaap",
+                      "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
+                      "form": "10-K",
+                      "accession": "0001193125-26-323660",
+                      "filed": "2026-07-29",
+                      "period_start": "2023-07-01",
+                      "period_end": "2024-06-30",
+                      "unit": "USD",
+                      "derived": false,
+                      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/0001193125-26-323660-index.html"
+                    }
+                  }
+                ],
+                "fiscal_year": 2024,
+                "annual_start": "2023-07-01"
+              }
+            },
+            "revenue_growth": {
+              "metric": "revenue_growth",
+              "value": "15.66996201",
+              "unit": "percent",
+              "period_start": "2023-07-01",
+              "period_end": "2024-06-30",
+              "provenance": {
+                "provider": "sec",
+                "cik": "0000789019",
+                "derived": true,
+                "formula": "(revenue / prior_revenue - 1) * 100",
+                "inputs": [
+                  {
+                    "metric": "revenue",
+                    "value": "245122000000",
+                    "unit": "USD",
+                    "period_start": "2023-07-01",
+                    "period_end": "2024-06-30",
+                    "provenance": {
+                      "provider": "sec",
+                      "cik": "0000789019",
+                      "taxonomy": "us-gaap",
+                      "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+                      "form": "10-K",
+                      "accession": "0001193125-26-323660",
+                      "filed": "2026-07-29",
+                      "period_start": "2023-07-01",
+                      "period_end": "2024-06-30",
+                      "unit": "USD",
+                      "derived": false,
+                      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/0001193125-26-323660-index.html"
+                    }
+                  },
+                  {
+                    "metric": "revenue",
+                    "value": "211915000000",
+                    "unit": "USD",
+                    "period_start": "2022-07-01",
+                    "period_end": "2023-06-30",
+                    "provenance": {
+                      "provider": "sec",
+                      "cik": "0000789019",
+                      "taxonomy": "us-gaap",
+                      "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+                      "form": "10-K",
+                      "accession": "0000950170-25-100235",
+                      "filed": "2025-07-30",
+                      "period_start": "2022-07-01",
+                      "period_end": "2023-06-30",
+                      "unit": "USD",
+                      "derived": false,
+                      "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/0000950170-25-100235-index.html"
+                    }
+                  }
+                ],
+                "fiscal_year": 2024,
+                "annual_start": "2023-07-01"
+              }
+            },
+            "cash_flow_growth": {
+              "metric": "cash_flow_growth",
+              "value": "35.35658012",
+              "unit": "percent",
+              "period_start": "2023-07-01",
+              "period_end": "2024-06-30",
+              "provenance": {
+                "provider": "sec",
+                "cik": "0000789019",
+                "derived": true,
+                "formula": "(operating_cash_flow / prior_operating_cash_flow - 1) * 100",
+                "inputs": [
+                  {
+                    "metric": "operating_cash_flow",
+                    "value": "118548000000",
+                    "unit": "USD",
+                    "period_start": "2023-07-01",
+                    "period_end": "2024-06-30",
+                    "provenance": {
+                      "provider": "sec",
+                      "cik": "0000789019",
+                      "taxonomy": "us-gaap",
+                      "concept": "NetCashProvidedByUsedInOperatingActivities",
+                      "form": "10-K",
+                      "accession": "0001193125-26-323660",
+                      "filed": "2026-07-29",
+                      "period_start": "2023-07-01",
+                      "period_end": "2024-06-30",
+                      "unit": "USD",
+                      "derived": false,
+                      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/0001193125-26-323660-index.html"
+                    }
+                  },
+                  {
+                    "metric": "operating_cash_flow",
+                    "value": "87582000000",
+                    "unit": "USD",
+                    "period_start": "2022-07-01",
+                    "period_end": "2023-06-30",
+                    "provenance": {
+                      "provider": "sec",
+                      "cik": "0000789019",
+                      "taxonomy": "us-gaap",
+                      "concept": "NetCashProvidedByUsedInOperatingActivities",
+                      "form": "10-K",
+                      "accession": "0000950170-25-100235",
+                      "filed": "2025-07-30",
+                      "period_start": "2022-07-01",
+                      "period_end": "2023-06-30",
+                      "unit": "USD",
+                      "derived": false,
+                      "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/0000950170-25-100235-index.html"
+                    }
+                  }
+                ],
+                "fiscal_year": 2024,
+                "annual_start": "2023-07-01"
+              }
+            },
+            "return_on_assets": {
+              "metric": "return_on_assets",
+              "value": "19.07418689",
+              "unit": "percent",
+              "period_start": "2023-07-01",
+              "period_end": "2024-06-30",
+              "provenance": {
+                "provider": "sec",
+                "cik": "0000789019",
+                "derived": true,
+                "formula": "net_income / average_assets * 100",
+                "inputs": [
+                  {
+                    "metric": "net_income",
+                    "value": "88136000000",
+                    "unit": "USD",
+                    "period_start": "2023-07-01",
+                    "period_end": "2024-06-30",
+                    "provenance": {
+                      "provider": "sec",
+                      "cik": "0000789019",
+                      "taxonomy": "us-gaap",
+                      "concept": "NetIncomeLoss",
+                      "form": "10-K",
+                      "accession": "0001193125-26-323660",
+                      "filed": "2026-07-29",
+                      "period_start": "2023-07-01",
+                      "period_end": "2024-06-30",
+                      "unit": "USD",
+                      "derived": false,
+                      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/0001193125-26-323660-index.html"
+                    }
+                  },
+                  {
+                    "metric": "assets",
+                    "value": "512163000000",
+                    "unit": "USD",
+                    "period_start": null,
+                    "period_end": "2024-06-30",
+                    "provenance": {
+                      "provider": "sec",
+                      "cik": "0000789019",
+                      "taxonomy": "us-gaap",
+                      "concept": "Assets",
+                      "form": "10-K",
+                      "accession": "0000950170-25-100235",
+                      "filed": "2025-07-30",
+                      "period_start": null,
+                      "period_end": "2024-06-30",
+                      "unit": "USD",
+                      "derived": false,
+                      "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/0000950170-25-100235-index.html"
+                    }
+                  },
+                  {
+                    "metric": "assets",
+                    "value": "411976000000",
+                    "unit": "USD",
+                    "period_start": null,
+                    "period_end": "2023-06-30",
+                    "provenance": {
+                      "provider": "sec",
+                      "cik": "0000789019",
+                      "taxonomy": "us-gaap",
+                      "concept": "Assets",
+                      "form": "10-K",
+                      "accession": "0000950170-24-087843",
+                      "filed": "2024-07-30",
+                      "period_start": null,
+                      "period_end": "2023-06-30",
+                      "unit": "USD",
+                      "derived": false,
+                      "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/0000950170-24-087843-index.html"
+                    }
+                  }
+                ],
+                "fiscal_year": 2024,
+                "annual_start": "2023-07-01"
+              }
+            }
+          }
+        },
+        {
+          "fiscal_year": 2025,
+          "period_start": "2024-07-01",
+          "period_end": "2025-06-30",
+          "values": {
+            "revenue": {
+              "metric": "revenue",
+              "value": "281724000000.00000000",
+              "unit": "USD",
+              "period_start": "2024-07-01",
+              "period_end": "2025-06-30",
+              "provenance": {
+                "provider": "sec",
+                "cik": "0000789019",
+                "taxonomy": "us-gaap",
+                "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+                "form": "10-K",
+                "accession": "0001193125-26-323660",
+                "filed": "2026-07-29",
+                "period_start": "2024-07-01",
+                "period_end": "2025-06-30",
+                "unit": "USD",
+                "derived": false,
+                "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/0001193125-26-323660-index.html",
+                "fiscal_year": 2025,
+                "annual_start": "2024-07-01"
+              }
+            },
+            "net_income": {
+              "metric": "net_income",
+              "value": "101832000000.00000000",
+              "unit": "USD",
+              "period_start": "2024-07-01",
+              "period_end": "2025-06-30",
+              "provenance": {
+                "provider": "sec",
+                "cik": "0000789019",
+                "taxonomy": "us-gaap",
+                "concept": "NetIncomeLoss",
+                "form": "10-K",
+                "accession": "0001193125-26-323660",
+                "filed": "2026-07-29",
+                "period_start": "2024-07-01",
+                "period_end": "2025-06-30",
+                "unit": "USD",
+                "derived": false,
+                "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/0001193125-26-323660-index.html",
+                "fiscal_year": 2025,
+                "annual_start": "2024-07-01"
+              }
+            },
+            "operating_income": {
+              "metric": "operating_income",
+              "value": "128528000000.00000000",
+              "unit": "USD",
+              "period_start": "2024-07-01",
+              "period_end": "2025-06-30",
+              "provenance": {
+                "provider": "sec",
+                "cik": "0000789019",
+                "taxonomy": "us-gaap",
+                "concept": "OperatingIncomeLoss",
+                "form": "10-K",
+                "accession": "0001193125-26-323660",
+                "filed": "2026-07-29",
+                "period_start": "2024-07-01",
+                "period_end": "2025-06-30",
+                "unit": "USD",
+                "derived": false,
+                "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/0001193125-26-323660-index.html",
+                "fiscal_year": 2025,
+                "annual_start": "2024-07-01"
+              }
+            },
+            "operating_cash_flow": {
+              "metric": "operating_cash_flow",
+              "value": "136162000000.00000000",
+              "unit": "USD",
+              "period_start": "2024-07-01",
+              "period_end": "2025-06-30",
+              "provenance": {
+                "provider": "sec",
+                "cik": "0000789019",
+                "taxonomy": "us-gaap",
+                "concept": "NetCashProvidedByUsedInOperatingActivities",
+                "form": "10-K",
+                "accession": "0001193125-26-323660",
+                "filed": "2026-07-29",
+                "period_start": "2024-07-01",
+                "period_end": "2025-06-30",
+                "unit": "USD",
+                "derived": false,
+                "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/0001193125-26-323660-index.html",
+                "fiscal_year": 2025,
+                "annual_start": "2024-07-01"
+              }
+            },
+            "capital_expenditures": {
+              "metric": "capital_expenditures",
+              "value": "64551000000.00000000",
+              "unit": "USD",
+              "period_start": "2024-07-01",
+              "period_end": "2025-06-30",
+              "provenance": {
+                "provider": "sec",
+                "cik": "0000789019",
+                "taxonomy": "us-gaap",
+                "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
+                "form": "10-K",
+                "accession": "0001193125-26-323660",
+                "filed": "2026-07-29",
+                "period_start": "2024-07-01",
+                "period_end": "2025-06-30",
+                "unit": "USD",
+                "derived": false,
+                "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/0001193125-26-323660-index.html",
+                "fiscal_year": 2025,
+                "annual_start": "2024-07-01"
+              }
+            },
+            "assets": {
+              "metric": "assets",
+              "value": "619003000000.00000000",
+              "unit": "USD",
+              "period_start": null,
+              "period_end": "2025-06-30",
+              "provenance": {
+                "provider": "sec",
+                "cik": "0000789019",
+                "taxonomy": "us-gaap",
+                "concept": "Assets",
+                "form": "10-K",
+                "accession": "0001193125-26-323660",
+                "filed": "2026-07-29",
+                "period_start": null,
+                "period_end": "2025-06-30",
+                "unit": "USD",
+                "derived": false,
+                "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/0001193125-26-323660-index.html",
+                "fiscal_year": 2025,
+                "annual_start": "2024-07-01"
+              }
+            },
+            "liabilities": {
+              "metric": "liabilities",
+              "value": "275524000000.00000000",
+              "unit": "USD",
+              "period_start": null,
+              "period_end": "2025-06-30",
+              "provenance": {
+                "provider": "sec",
+                "cik": "0000789019",
+                "taxonomy": "us-gaap",
+                "concept": "Liabilities",
+                "form": "10-K",
+                "accession": "0001193125-26-323660",
+                "filed": "2026-07-29",
+                "period_start": null,
+                "period_end": "2025-06-30",
+                "unit": "USD",
+                "derived": false,
+                "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/0001193125-26-323660-index.html",
+                "fiscal_year": 2025,
+                "annual_start": "2024-07-01"
+              }
+            },
+            "equity": {
+              "metric": "equity",
+              "value": "343479000000.00000000",
+              "unit": "USD",
+              "period_start": null,
+              "period_end": "2025-06-30",
+              "provenance": {
+                "provider": "sec",
+                "cik": "0000789019",
+                "taxonomy": "us-gaap",
+                "concept": "StockholdersEquity",
+                "form": "10-K",
+                "accession": "0001193125-26-323660",
+                "filed": "2026-07-29",
+                "period_start": null,
+                "period_end": "2025-06-30",
+                "unit": "USD",
+                "derived": false,
+                "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/0001193125-26-323660-index.html",
+                "fiscal_year": 2025,
+                "annual_start": "2024-07-01"
+              }
+            },
+            "net_margin": {
+              "metric": "net_margin",
+              "value": "36.14601525",
+              "unit": "percent",
+              "period_start": "2024-07-01",
+              "period_end": "2025-06-30",
+              "provenance": {
+                "provider": "sec",
+                "cik": "0000789019",
+                "derived": true,
+                "formula": "net_income / revenue * 100",
+                "inputs": [
+                  {
+                    "metric": "net_income",
+                    "value": "101832000000",
+                    "unit": "USD",
+                    "period_start": "2024-07-01",
+                    "period_end": "2025-06-30",
+                    "provenance": {
+                      "provider": "sec",
+                      "cik": "0000789019",
+                      "taxonomy": "us-gaap",
+                      "concept": "NetIncomeLoss",
+                      "form": "10-K",
+                      "accession": "0001193125-26-323660",
+                      "filed": "2026-07-29",
+                      "period_start": "2024-07-01",
+                      "period_end": "2025-06-30",
+                      "unit": "USD",
+                      "derived": false,
+                      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/0001193125-26-323660-index.html"
+                    }
+                  },
+                  {
+                    "metric": "revenue",
+                    "value": "281724000000",
+                    "unit": "USD",
+                    "period_start": "2024-07-01",
+                    "period_end": "2025-06-30",
+                    "provenance": {
+                      "provider": "sec",
+                      "cik": "0000789019",
+                      "taxonomy": "us-gaap",
+                      "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+                      "form": "10-K",
+                      "accession": "0001193125-26-323660",
+                      "filed": "2026-07-29",
+                      "period_start": "2024-07-01",
+                      "period_end": "2025-06-30",
+                      "unit": "USD",
+                      "derived": false,
+                      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/0001193125-26-323660-index.html"
+                    }
+                  }
+                ],
+                "fiscal_year": 2025,
+                "annual_start": "2024-07-01"
+              }
+            },
+            "operating_margin": {
+              "metric": "operating_margin",
+              "value": "45.62195624",
+              "unit": "percent",
+              "period_start": "2024-07-01",
+              "period_end": "2025-06-30",
+              "provenance": {
+                "provider": "sec",
+                "cik": "0000789019",
+                "derived": true,
+                "formula": "operating_income / revenue * 100",
+                "inputs": [
+                  {
+                    "metric": "operating_income",
+                    "value": "128528000000",
+                    "unit": "USD",
+                    "period_start": "2024-07-01",
+                    "period_end": "2025-06-30",
+                    "provenance": {
+                      "provider": "sec",
+                      "cik": "0000789019",
+                      "taxonomy": "us-gaap",
+                      "concept": "OperatingIncomeLoss",
+                      "form": "10-K",
+                      "accession": "0001193125-26-323660",
+                      "filed": "2026-07-29",
+                      "period_start": "2024-07-01",
+                      "period_end": "2025-06-30",
+                      "unit": "USD",
+                      "derived": false,
+                      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/0001193125-26-323660-index.html"
+                    }
+                  },
+                  {
+                    "metric": "revenue",
+                    "value": "281724000000",
+                    "unit": "USD",
+                    "period_start": "2024-07-01",
+                    "period_end": "2025-06-30",
+                    "provenance": {
+                      "provider": "sec",
+                      "cik": "0000789019",
+                      "taxonomy": "us-gaap",
+                      "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+                      "form": "10-K",
+                      "accession": "0001193125-26-323660",
+                      "filed": "2026-07-29",
+                      "period_start": "2024-07-01",
+                      "period_end": "2025-06-30",
+                      "unit": "USD",
+                      "derived": false,
+                      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/0001193125-26-323660-index.html"
+                    }
+                  }
+                ],
+                "fiscal_year": 2025,
+                "annual_start": "2024-07-01"
+              }
+            },
+            "free_cash_flow": {
+              "metric": "free_cash_flow",
+              "value": "71611000000.00000000",
+              "unit": "USD",
+              "period_start": "2024-07-01",
+              "period_end": "2025-06-30",
+              "provenance": {
+                "provider": "sec",
+                "cik": "0000789019",
+                "derived": true,
+                "formula": "operating_cash_flow - capital_expenditures",
+                "inputs": [
+                  {
+                    "metric": "operating_cash_flow",
+                    "value": "136162000000",
+                    "unit": "USD",
+                    "period_start": "2024-07-01",
+                    "period_end": "2025-06-30",
+                    "provenance": {
+                      "provider": "sec",
+                      "cik": "0000789019",
+                      "taxonomy": "us-gaap",
+                      "concept": "NetCashProvidedByUsedInOperatingActivities",
+                      "form": "10-K",
+                      "accession": "0001193125-26-323660",
+                      "filed": "2026-07-29",
+                      "period_start": "2024-07-01",
+                      "period_end": "2025-06-30",
+                      "unit": "USD",
+                      "derived": false,
+                      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/0001193125-26-323660-index.html"
+                    }
+                  },
+                  {
+                    "metric": "capital_expenditures",
+                    "value": "64551000000",
+                    "unit": "USD",
+                    "period_start": "2024-07-01",
+                    "period_end": "2025-06-30",
+                    "provenance": {
+                      "provider": "sec",
+                      "cik": "0000789019",
+                      "taxonomy": "us-gaap",
+                      "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
+                      "form": "10-K",
+                      "accession": "0001193125-26-323660",
+                      "filed": "2026-07-29",
+                      "period_start": "2024-07-01",
+                      "period_end": "2025-06-30",
+                      "unit": "USD",
+                      "derived": false,
+                      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/0001193125-26-323660-index.html"
+                    }
+                  }
+                ],
+                "fiscal_year": 2025,
+                "annual_start": "2024-07-01"
+              }
+            },
+            "revenue_growth": {
+              "metric": "revenue_growth",
+              "value": "14.93215623",
+              "unit": "percent",
+              "period_start": "2024-07-01",
+              "period_end": "2025-06-30",
+              "provenance": {
+                "provider": "sec",
+                "cik": "0000789019",
+                "derived": true,
+                "formula": "(revenue / prior_revenue - 1) * 100",
+                "inputs": [
+                  {
+                    "metric": "revenue",
+                    "value": "281724000000",
+                    "unit": "USD",
+                    "period_start": "2024-07-01",
+                    "period_end": "2025-06-30",
+                    "provenance": {
+                      "provider": "sec",
+                      "cik": "0000789019",
+                      "taxonomy": "us-gaap",
+                      "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+                      "form": "10-K",
+                      "accession": "0001193125-26-323660",
+                      "filed": "2026-07-29",
+                      "period_start": "2024-07-01",
+                      "period_end": "2025-06-30",
+                      "unit": "USD",
+                      "derived": false,
+                      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/0001193125-26-323660-index.html"
+                    }
+                  },
+                  {
+                    "metric": "revenue",
+                    "value": "245122000000",
+                    "unit": "USD",
+                    "period_start": "2023-07-01",
+                    "period_end": "2024-06-30",
+                    "provenance": {
+                      "provider": "sec",
+                      "cik": "0000789019",
+                      "taxonomy": "us-gaap",
+                      "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+                      "form": "10-K",
+                      "accession": "0001193125-26-323660",
+                      "filed": "2026-07-29",
+                      "period_start": "2023-07-01",
+                      "period_end": "2024-06-30",
+                      "unit": "USD",
+                      "derived": false,
+                      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/0001193125-26-323660-index.html"
+                    }
+                  }
+                ],
+                "fiscal_year": 2025,
+                "annual_start": "2024-07-01"
+              }
+            },
+            "cash_flow_growth": {
+              "metric": "cash_flow_growth",
+              "value": "14.85811654",
+              "unit": "percent",
+              "period_start": "2024-07-01",
+              "period_end": "2025-06-30",
+              "provenance": {
+                "provider": "sec",
+                "cik": "0000789019",
+                "derived": true,
+                "formula": "(operating_cash_flow / prior_operating_cash_flow - 1) * 100",
+                "inputs": [
+                  {
+                    "metric": "operating_cash_flow",
+                    "value": "136162000000",
+                    "unit": "USD",
+                    "period_start": "2024-07-01",
+                    "period_end": "2025-06-30",
+                    "provenance": {
+                      "provider": "sec",
+                      "cik": "0000789019",
+                      "taxonomy": "us-gaap",
+                      "concept": "NetCashProvidedByUsedInOperatingActivities",
+                      "form": "10-K",
+                      "accession": "0001193125-26-323660",
+                      "filed": "2026-07-29",
+                      "period_start": "2024-07-01",
+                      "period_end": "2025-06-30",
+                      "unit": "USD",
+                      "derived": false,
+                      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/0001193125-26-323660-index.html"
+                    }
+                  },
+                  {
+                    "metric": "operating_cash_flow",
+                    "value": "118548000000",
+                    "unit": "USD",
+                    "period_start": "2023-07-01",
+                    "period_end": "2024-06-30",
+                    "provenance": {
+                      "provider": "sec",
+                      "cik": "0000789019",
+                      "taxonomy": "us-gaap",
+                      "concept": "NetCashProvidedByUsedInOperatingActivities",
+                      "form": "10-K",
+                      "accession": "0001193125-26-323660",
+                      "filed": "2026-07-29",
+                      "period_start": "2023-07-01",
+                      "period_end": "2024-06-30",
+                      "unit": "USD",
+                      "derived": false,
+                      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/0001193125-26-323660-index.html"
+                    }
+                  }
+                ],
+                "fiscal_year": 2025,
+                "annual_start": "2024-07-01"
+              }
+            },
+            "return_on_assets": {
+              "metric": "return_on_assets",
+              "value": "18.00478444",
+              "unit": "percent",
+              "period_start": "2024-07-01",
+              "period_end": "2025-06-30",
+              "provenance": {
+                "provider": "sec",
+                "cik": "0000789019",
+                "derived": true,
+                "formula": "net_income / average_assets * 100",
+                "inputs": [
+                  {
+                    "metric": "net_income",
+                    "value": "101832000000",
+                    "unit": "USD",
+                    "period_start": "2024-07-01",
+                    "period_end": "2025-06-30",
+                    "provenance": {
+                      "provider": "sec",
+                      "cik": "0000789019",
+                      "taxonomy": "us-gaap",
+                      "concept": "NetIncomeLoss",
+                      "form": "10-K",
+                      "accession": "0001193125-26-323660",
+                      "filed": "2026-07-29",
+                      "period_start": "2024-07-01",
+                      "period_end": "2025-06-30",
+                      "unit": "USD",
+                      "derived": false,
+                      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/0001193125-26-323660-index.html"
+                    }
+                  },
+                  {
+                    "metric": "assets",
+                    "value": "619003000000",
+                    "unit": "USD",
+                    "period_start": null,
+                    "period_end": "2025-06-30",
+                    "provenance": {
+                      "provider": "sec",
+                      "cik": "0000789019",
+                      "taxonomy": "us-gaap",
+                      "concept": "Assets",
+                      "form": "10-K",
+                      "accession": "0001193125-26-323660",
+                      "filed": "2026-07-29",
+                      "period_start": null,
+                      "period_end": "2025-06-30",
+                      "unit": "USD",
+                      "derived": false,
+                      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/0001193125-26-323660-index.html"
+                    }
+                  },
+                  {
+                    "metric": "assets",
+                    "value": "512163000000",
+                    "unit": "USD",
+                    "period_start": null,
+                    "period_end": "2024-06-30",
+                    "provenance": {
+                      "provider": "sec",
+                      "cik": "0000789019",
+                      "taxonomy": "us-gaap",
+                      "concept": "Assets",
+                      "form": "10-K",
+                      "accession": "0000950170-25-100235",
+                      "filed": "2025-07-30",
+                      "period_start": null,
+                      "period_end": "2024-06-30",
+                      "unit": "USD",
+                      "derived": false,
+                      "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/0000950170-25-100235-index.html"
+                    }
+                  }
+                ],
+                "fiscal_year": 2025,
+                "annual_start": "2024-07-01"
+              }
+            }
+          }
+        },
+        {
+          "fiscal_year": 2026,
+          "period_start": "2025-07-01",
+          "period_end": "2026-06-30",
+          "values": {
+            "revenue": {
+              "metric": "revenue",
+              "value": "331839000000.00000000",
+              "unit": "USD",
+              "period_start": "2025-07-01",
+              "period_end": "2026-06-30",
+              "provenance": {
+                "provider": "sec",
+                "cik": "0000789019",
+                "taxonomy": "us-gaap",
+                "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+                "form": "10-K",
+                "accession": "0001193125-26-323660",
+                "filed": "2026-07-29",
+                "period_start": "2025-07-01",
+                "period_end": "2026-06-30",
+                "unit": "USD",
+                "derived": false,
+                "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/0001193125-26-323660-index.html",
+                "fiscal_year": 2026,
+                "annual_start": "2025-07-01"
+              }
+            },
+            "net_income": {
+              "metric": "net_income",
+              "value": "133749000000.00000000",
+              "unit": "USD",
+              "period_start": "2025-07-01",
+              "period_end": "2026-06-30",
+              "provenance": {
+                "provider": "sec",
+                "cik": "0000789019",
+                "taxonomy": "us-gaap",
+                "concept": "NetIncomeLoss",
+                "form": "10-K",
+                "accession": "0001193125-26-323660",
+                "filed": "2026-07-29",
+                "period_start": "2025-07-01",
+                "period_end": "2026-06-30",
+                "unit": "USD",
+                "derived": false,
+                "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/0001193125-26-323660-index.html",
+                "fiscal_year": 2026,
+                "annual_start": "2025-07-01"
+              }
+            },
+            "operating_income": {
+              "metric": "operating_income",
+              "value": "155237000000.00000000",
+              "unit": "USD",
+              "period_start": "2025-07-01",
+              "period_end": "2026-06-30",
+              "provenance": {
+                "provider": "sec",
+                "cik": "0000789019",
+                "taxonomy": "us-gaap",
+                "concept": "OperatingIncomeLoss",
+                "form": "10-K",
+                "accession": "0001193125-26-323660",
+                "filed": "2026-07-29",
+                "period_start": "2025-07-01",
+                "period_end": "2026-06-30",
+                "unit": "USD",
+                "derived": false,
+                "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/0001193125-26-323660-index.html",
+                "fiscal_year": 2026,
+                "annual_start": "2025-07-01"
+              }
+            },
+            "operating_cash_flow": {
+              "metric": "operating_cash_flow",
+              "value": "182935000000.00000000",
+              "unit": "USD",
+              "period_start": "2025-07-01",
+              "period_end": "2026-06-30",
+              "provenance": {
+                "provider": "sec",
+                "cik": "0000789019",
+                "taxonomy": "us-gaap",
+                "concept": "NetCashProvidedByUsedInOperatingActivities",
+                "form": "10-K",
+                "accession": "0001193125-26-323660",
+                "filed": "2026-07-29",
+                "period_start": "2025-07-01",
+                "period_end": "2026-06-30",
+                "unit": "USD",
+                "derived": false,
+                "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/0001193125-26-323660-index.html",
+                "fiscal_year": 2026,
+                "annual_start": "2025-07-01"
+              }
+            },
+            "capital_expenditures": {
+              "metric": "capital_expenditures",
+              "value": "115948000000.00000000",
+              "unit": "USD",
+              "period_start": "2025-07-01",
+              "period_end": "2026-06-30",
+              "provenance": {
+                "provider": "sec",
+                "cik": "0000789019",
+                "taxonomy": "us-gaap",
+                "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
+                "form": "10-K",
+                "accession": "0001193125-26-323660",
+                "filed": "2026-07-29",
+                "period_start": "2025-07-01",
+                "period_end": "2026-06-30",
+                "unit": "USD",
+                "derived": false,
+                "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/0001193125-26-323660-index.html",
+                "fiscal_year": 2026,
+                "annual_start": "2025-07-01"
+              }
+            },
+            "assets": {
+              "metric": "assets",
+              "value": "758376000000.00000000",
+              "unit": "USD",
+              "period_start": null,
+              "period_end": "2026-06-30",
+              "provenance": {
+                "provider": "sec",
+                "cik": "0000789019",
+                "taxonomy": "us-gaap",
+                "concept": "Assets",
+                "form": "10-K",
+                "accession": "0001193125-26-323660",
+                "filed": "2026-07-29",
+                "period_start": null,
+                "period_end": "2026-06-30",
+                "unit": "USD",
+                "derived": false,
+                "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/0001193125-26-323660-index.html",
+                "fiscal_year": 2026,
+                "annual_start": "2025-07-01"
+              }
+            },
+            "liabilities": {
+              "metric": "liabilities",
+              "value": "315989000000.00000000",
+              "unit": "USD",
+              "period_start": null,
+              "period_end": "2026-06-30",
+              "provenance": {
+                "provider": "sec",
+                "cik": "0000789019",
+                "taxonomy": "us-gaap",
+                "concept": "Liabilities",
+                "form": "10-K",
+                "accession": "0001193125-26-323660",
+                "filed": "2026-07-29",
+                "period_start": null,
+                "period_end": "2026-06-30",
+                "unit": "USD",
+                "derived": false,
+                "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/0001193125-26-323660-index.html",
+                "fiscal_year": 2026,
+                "annual_start": "2025-07-01"
+              }
+            },
+            "equity": {
+              "metric": "equity",
+              "value": "442387000000.00000000",
+              "unit": "USD",
+              "period_start": null,
+              "period_end": "2026-06-30",
+              "provenance": {
+                "provider": "sec",
+                "cik": "0000789019",
+                "taxonomy": "us-gaap",
+                "concept": "StockholdersEquity",
+                "form": "10-K",
+                "accession": "0001193125-26-323660",
+                "filed": "2026-07-29",
+                "period_start": null,
+                "period_end": "2026-06-30",
+                "unit": "USD",
+                "derived": false,
+                "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/0001193125-26-323660-index.html",
+                "fiscal_year": 2026,
+                "annual_start": "2025-07-01"
+              }
+            },
+            "net_margin": {
+              "metric": "net_margin",
+              "value": "40.30538906",
+              "unit": "percent",
+              "period_start": "2025-07-01",
+              "period_end": "2026-06-30",
+              "provenance": {
+                "provider": "sec",
+                "cik": "0000789019",
+                "derived": true,
+                "formula": "net_income / revenue * 100",
+                "inputs": [
+                  {
+                    "metric": "net_income",
+                    "value": "133749000000",
+                    "unit": "USD",
+                    "period_start": "2025-07-01",
+                    "period_end": "2026-06-30",
+                    "provenance": {
+                      "provider": "sec",
+                      "cik": "0000789019",
+                      "taxonomy": "us-gaap",
+                      "concept": "NetIncomeLoss",
+                      "form": "10-K",
+                      "accession": "0001193125-26-323660",
+                      "filed": "2026-07-29",
+                      "period_start": "2025-07-01",
+                      "period_end": "2026-06-30",
+                      "unit": "USD",
+                      "derived": false,
+                      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/0001193125-26-323660-index.html"
+                    }
+                  },
+                  {
+                    "metric": "revenue",
+                    "value": "331839000000",
+                    "unit": "USD",
+                    "period_start": "2025-07-01",
+                    "period_end": "2026-06-30",
+                    "provenance": {
+                      "provider": "sec",
+                      "cik": "0000789019",
+                      "taxonomy": "us-gaap",
+                      "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+                      "form": "10-K",
+                      "accession": "0001193125-26-323660",
+                      "filed": "2026-07-29",
+                      "period_start": "2025-07-01",
+                      "period_end": "2026-06-30",
+                      "unit": "USD",
+                      "derived": false,
+                      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/0001193125-26-323660-index.html"
+                    }
+                  }
+                ],
+                "fiscal_year": 2026,
+                "annual_start": "2025-07-01"
+              }
+            },
+            "operating_margin": {
+              "metric": "operating_margin",
+              "value": "46.78081841",
+              "unit": "percent",
+              "period_start": "2025-07-01",
+              "period_end": "2026-06-30",
+              "provenance": {
+                "provider": "sec",
+                "cik": "0000789019",
+                "derived": true,
+                "formula": "operating_income / revenue * 100",
+                "inputs": [
+                  {
+                    "metric": "operating_income",
+                    "value": "155237000000",
+                    "unit": "USD",
+                    "period_start": "2025-07-01",
+                    "period_end": "2026-06-30",
+                    "provenance": {
+                      "provider": "sec",
+                      "cik": "0000789019",
+                      "taxonomy": "us-gaap",
+                      "concept": "OperatingIncomeLoss",
+                      "form": "10-K",
+                      "accession": "0001193125-26-323660",
+                      "filed": "2026-07-29",
+                      "period_start": "2025-07-01",
+                      "period_end": "2026-06-30",
+                      "unit": "USD",
+                      "derived": false,
+                      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/0001193125-26-323660-index.html"
+                    }
+                  },
+                  {
+                    "metric": "revenue",
+                    "value": "331839000000",
+                    "unit": "USD",
+                    "period_start": "2025-07-01",
+                    "period_end": "2026-06-30",
+                    "provenance": {
+                      "provider": "sec",
+                      "cik": "0000789019",
+                      "taxonomy": "us-gaap",
+                      "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+                      "form": "10-K",
+                      "accession": "0001193125-26-323660",
+                      "filed": "2026-07-29",
+                      "period_start": "2025-07-01",
+                      "period_end": "2026-06-30",
+                      "unit": "USD",
+                      "derived": false,
+                      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/0001193125-26-323660-index.html"
+                    }
+                  }
+                ],
+                "fiscal_year": 2026,
+                "annual_start": "2025-07-01"
+              }
+            },
+            "free_cash_flow": {
+              "metric": "free_cash_flow",
+              "value": "66987000000.00000000",
+              "unit": "USD",
+              "period_start": "2025-07-01",
+              "period_end": "2026-06-30",
+              "provenance": {
+                "provider": "sec",
+                "cik": "0000789019",
+                "derived": true,
+                "formula": "operating_cash_flow - capital_expenditures",
+                "inputs": [
+                  {
+                    "metric": "operating_cash_flow",
+                    "value": "182935000000",
+                    "unit": "USD",
+                    "period_start": "2025-07-01",
+                    "period_end": "2026-06-30",
+                    "provenance": {
+                      "provider": "sec",
+                      "cik": "0000789019",
+                      "taxonomy": "us-gaap",
+                      "concept": "NetCashProvidedByUsedInOperatingActivities",
+                      "form": "10-K",
+                      "accession": "0001193125-26-323660",
+                      "filed": "2026-07-29",
+                      "period_start": "2025-07-01",
+                      "period_end": "2026-06-30",
+                      "unit": "USD",
+                      "derived": false,
+                      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/0001193125-26-323660-index.html"
+                    }
+                  },
+                  {
+                    "metric": "capital_expenditures",
+                    "value": "115948000000",
+                    "unit": "USD",
+                    "period_start": "2025-07-01",
+                    "period_end": "2026-06-30",
+                    "provenance": {
+                      "provider": "sec",
+                      "cik": "0000789019",
+                      "taxonomy": "us-gaap",
+                      "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
+                      "form": "10-K",
+                      "accession": "0001193125-26-323660",
+                      "filed": "2026-07-29",
+                      "period_start": "2025-07-01",
+                      "period_end": "2026-06-30",
+                      "unit": "USD",
+                      "derived": false,
+                      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/0001193125-26-323660-index.html"
+                    }
+                  }
+                ],
+                "fiscal_year": 2026,
+                "annual_start": "2025-07-01"
+              }
+            },
+            "revenue_growth": {
+              "metric": "revenue_growth",
+              "value": "17.78868680",
+              "unit": "percent",
+              "period_start": "2025-07-01",
+              "period_end": "2026-06-30",
+              "provenance": {
+                "provider": "sec",
+                "cik": "0000789019",
+                "derived": true,
+                "formula": "(revenue / prior_revenue - 1) * 100",
+                "inputs": [
+                  {
+                    "metric": "revenue",
+                    "value": "331839000000",
+                    "unit": "USD",
+                    "period_start": "2025-07-01",
+                    "period_end": "2026-06-30",
+                    "provenance": {
+                      "provider": "sec",
+                      "cik": "0000789019",
+                      "taxonomy": "us-gaap",
+                      "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+                      "form": "10-K",
+                      "accession": "0001193125-26-323660",
+                      "filed": "2026-07-29",
+                      "period_start": "2025-07-01",
+                      "period_end": "2026-06-30",
+                      "unit": "USD",
+                      "derived": false,
+                      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/0001193125-26-323660-index.html"
+                    }
+                  },
+                  {
+                    "metric": "revenue",
+                    "value": "281724000000",
+                    "unit": "USD",
+                    "period_start": "2024-07-01",
+                    "period_end": "2025-06-30",
+                    "provenance": {
+                      "provider": "sec",
+                      "cik": "0000789019",
+                      "taxonomy": "us-gaap",
+                      "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+                      "form": "10-K",
+                      "accession": "0001193125-26-323660",
+                      "filed": "2026-07-29",
+                      "period_start": "2024-07-01",
+                      "period_end": "2025-06-30",
+                      "unit": "USD",
+                      "derived": false,
+                      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/0001193125-26-323660-index.html"
+                    }
+                  }
+                ],
+                "fiscal_year": 2026,
+                "annual_start": "2025-07-01"
+              }
+            },
+            "cash_flow_growth": {
+              "metric": "cash_flow_growth",
+              "value": "34.35099367",
+              "unit": "percent",
+              "period_start": "2025-07-01",
+              "period_end": "2026-06-30",
+              "provenance": {
+                "provider": "sec",
+                "cik": "0000789019",
+                "derived": true,
+                "formula": "(operating_cash_flow / prior_operating_cash_flow - 1) * 100",
+                "inputs": [
+                  {
+                    "metric": "operating_cash_flow",
+                    "value": "182935000000",
+                    "unit": "USD",
+                    "period_start": "2025-07-01",
+                    "period_end": "2026-06-30",
+                    "provenance": {
+                      "provider": "sec",
+                      "cik": "0000789019",
+                      "taxonomy": "us-gaap",
+                      "concept": "NetCashProvidedByUsedInOperatingActivities",
+                      "form": "10-K",
+                      "accession": "0001193125-26-323660",
+                      "filed": "2026-07-29",
+                      "period_start": "2025-07-01",
+                      "period_end": "2026-06-30",
+                      "unit": "USD",
+                      "derived": false,
+                      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/0001193125-26-323660-index.html"
+                    }
+                  },
+                  {
+                    "metric": "operating_cash_flow",
+                    "value": "136162000000",
+                    "unit": "USD",
+                    "period_start": "2024-07-01",
+                    "period_end": "2025-06-30",
+                    "provenance": {
+                      "provider": "sec",
+                      "cik": "0000789019",
+                      "taxonomy": "us-gaap",
+                      "concept": "NetCashProvidedByUsedInOperatingActivities",
+                      "form": "10-K",
+                      "accession": "0001193125-26-323660",
+                      "filed": "2026-07-29",
+                      "period_start": "2024-07-01",
+                      "period_end": "2025-06-30",
+                      "unit": "USD",
+                      "derived": false,
+                      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/0001193125-26-323660-index.html"
+                    }
+                  }
+                ],
+                "fiscal_year": 2026,
+                "annual_start": "2025-07-01"
+              }
+            },
+            "return_on_assets": {
+              "metric": "return_on_assets",
+              "value": "19.42079849",
+              "unit": "percent",
+              "period_start": "2025-07-01",
+              "period_end": "2026-06-30",
+              "provenance": {
+                "provider": "sec",
+                "cik": "0000789019",
+                "derived": true,
+                "formula": "net_income / average_assets * 100",
+                "inputs": [
+                  {
+                    "metric": "net_income",
+                    "value": "133749000000",
+                    "unit": "USD",
+                    "period_start": "2025-07-01",
+                    "period_end": "2026-06-30",
+                    "provenance": {
+                      "provider": "sec",
+                      "cik": "0000789019",
+                      "taxonomy": "us-gaap",
+                      "concept": "NetIncomeLoss",
+                      "form": "10-K",
+                      "accession": "0001193125-26-323660",
+                      "filed": "2026-07-29",
+                      "period_start": "2025-07-01",
+                      "period_end": "2026-06-30",
+                      "unit": "USD",
+                      "derived": false,
+                      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/0001193125-26-323660-index.html"
+                    }
+                  },
+                  {
+                    "metric": "assets",
+                    "value": "758376000000",
+                    "unit": "USD",
+                    "period_start": null,
+                    "period_end": "2026-06-30",
+                    "provenance": {
+                      "provider": "sec",
+                      "cik": "0000789019",
+                      "taxonomy": "us-gaap",
+                      "concept": "Assets",
+                      "form": "10-K",
+                      "accession": "0001193125-26-323660",
+                      "filed": "2026-07-29",
+                      "period_start": null,
+                      "period_end": "2026-06-30",
+                      "unit": "USD",
+                      "derived": false,
+                      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/0001193125-26-323660-index.html"
+                    }
+                  },
+                  {
+                    "metric": "assets",
+                    "value": "619003000000",
+                    "unit": "USD",
+                    "period_start": null,
+                    "period_end": "2025-06-30",
+                    "provenance": {
+                      "provider": "sec",
+                      "cik": "0000789019",
+                      "taxonomy": "us-gaap",
+                      "concept": "Assets",
+                      "form": "10-K",
+                      "accession": "0001193125-26-323660",
+                      "filed": "2026-07-29",
+                      "period_start": null,
+                      "period_end": "2025-06-30",
+                      "unit": "USD",
+                      "derived": false,
+                      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/0001193125-26-323660-index.html"
+                    }
+                  }
+                ],
+                "fiscal_year": 2026,
+                "annual_start": "2025-07-01"
+              }
+            }
+          }
+        }
+      ],
+      "fetched_at": "2026-11-26T18:12:28.953764",
+      "stale": false,
+      "warning": null
+    }
+  ],
+  "filing_evidence": [
+    {
+      "id": "D-985cc51b3a99e7670bce",
+      "kind": "filing",
+      "company_id": "bdd7c900-a698-4d5a-a5c7-d0e07a2b4aeb",
+      "document_id": "591cd91c-6a87-47b3-b4e1-4570c629f485",
+      "chunk_id": "985cc51b3a99e7670bcedb58e374d6af19f262d8073ef1cb87cd103b313e39d5",
+      "section": "Item 1A. Risk Factors",
+      "location": "paragraph-87",
+      "text": "The following summarizes factors that could have a material adverse effect on the Company\u2019s business, reputation, results of operations, financial condition and stock price. The Company may not be able to accurately predict, control or mitigate these risks. Statements in this section are based on the Company\u2019s beliefs and opinions regarding matters that could materially adversely affect the Company in the future and are not representations as to whether such matters have or have not occurred previously. The risks and uncertainties described below are not exhaustive and should not be considered a complete statement of all potential risks or uncertainties that the Company faces or may face in the future.",
+      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+      "accession": "0000320193-26-000026",
+      "form": "10-K",
+      "filed": "2026-11-03",
+      "period_end": "2026-09-26",
+      "score": 0.0293236301369863,
+      "checksum": "f5480847e8c5394f04af46be31d9e8b1b290bc3838af3e2fb38133dd3d26aee7",
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "ticker": "AAPL"
+    },
+    {
+      "id": "D-23619baddae6a437ec9f",
+      "kind": "filing",
+      "company_id": "bdd7c900-a698-4d5a-a5c7-d0e07a2b4aeb",
+      "document_id": "591cd91c-6a87-47b3-b4e1-4570c629f485",
+      "chunk_id": "23619baddae6a437ec9f3203f5ee606e74d8fd1047e744456643c447a0552b47",
+      "section": "Item 1A. Risk Factors",
+      "location": "paragraph-120",
+      "text": "The Company offers complex hardware and software products, services and technologies, including artificial intelligence technologies and features, that can be affected by design and manufacturing defects. Defects can exist in components and products designed by the Company or that the Company purchases from third parties. Defects could make the Company\u2019s products unsafe and create a risk of environmental or property damage and personal injury. These risks may increase as the Company\u2019s products are introduced into specialized applications, including health and financial services.",
+      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+      "accession": "0000320193-26-000026",
+      "form": "10-K",
+      "filed": "2026-11-03",
+      "period_end": "2026-09-26",
+      "score": 0.029083245521601686,
+      "checksum": "f5480847e8c5394f04af46be31d9e8b1b290bc3838af3e2fb38133dd3d26aee7",
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "ticker": "AAPL"
+    },
+    {
+      "id": "D-58537dc921c307fb89b7",
+      "kind": "filing",
+      "company_id": "bdd7c900-a698-4d5a-a5c7-d0e07a2b4aeb",
+      "document_id": "591cd91c-6a87-47b3-b4e1-4570c629f485",
+      "chunk_id": "58537dc921c307fb89b728d7c04e4ae3681545c2eafa5054c39c326e99b269aa",
+      "section": "Item 7. Management\u2019s Discussion and Analysis of Financial Condition and Results of Operations",
+      "location": "paragraph-284",
+      "text": "The Company\u2019s future gross margins can be impacted by a variety of factors, as discussed in Part I, Item 1A of this Form 10-K under the heading \u201cRisk Factors.\u201d As a result, the Company believes, in general, gross margins will be subject to volatility and downward pressure.",
+      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+      "accession": "0000320193-26-000026",
+      "form": "10-K",
+      "filed": "2026-11-03",
+      "period_end": "2026-09-26",
+      "score": 0.02625745950554135,
+      "checksum": "f5480847e8c5394f04af46be31d9e8b1b290bc3838af3e2fb38133dd3d26aee7",
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "ticker": "AAPL"
+    }
+  ]
+}
