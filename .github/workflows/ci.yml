@@ -1,0 +1,76 @@
+name: Checks
+on:
+  push:
+  pull_request:
+jobs:
+  api:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: finscope
+          POSTGRES_PASSWORD: test_password
+          POSTGRES_DB: finscope_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U finscope"
+          --health-interval 5s --health-timeout 3s --health-retries 10
+    defaults:
+      run:
+        working-directory: apps/api
+    env:
+      DATABASE_URL: postgresql+asyncpg://finscope:test_password@localhost:5432/finscope_test
+      TEST_DATABASE_URL: postgresql+asyncpg://finscope:test_password@localhost:5432/finscope_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: '3.12'
+      - run: uv sync --locked
+      - run: uv run ruff check . && uv run ruff format --check .
+      - run: uv run pytest
+      - run: uv run alembic upgrade head && uv run alembic check
+      - run: uv run alembic downgrade base && uv run alembic upgrade head
+  web:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: finscope
+          POSTGRES_PASSWORD: test_password
+          POSTGRES_DB: finscope_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U finscope"
+          --health-interval 5s --health-timeout 3s --health-retries 10
+    env:
+      DATABASE_URL: postgresql+asyncpg://finscope:test_password@localhost:5432/finscope_test
+      API_INTERNAL_URL: http://127.0.0.1:8001
+      E2E_API_URL: http://127.0.0.1:8001
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: '3.12'
+      - run: npm ci
+      - run: npm run lint && npm run typecheck && npm test
+      - run: npm run format:check -w apps/web
+      - run: npm run build
+      - run: cd apps/api && uv sync --locked && uv run alembic upgrade head
+      - run: cd apps/api && uv run uvicorn app.main:app --host 127.0.0.1 --port 8001 --no-access-log > /tmp/finscope-api.log 2>&1 &
+      - run: |
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8001/api/v1/health; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/finscope-api.log
+          exit 1
+      - run: npx playwright install --with-deps chromium
+        working-directory: apps/web
+      - run: npm run test:e2e -w apps/web
