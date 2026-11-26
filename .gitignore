@@ -1,0 +1,34 @@
+.env
+.env.*
+!.env.example
+!.env.test.example
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+node_modules/
+.next/
+out/
+coverage/
+playwright-report/
+test-results/
+.DS_Store
+*.db
+*.egg-info/
+*.tsbuildinfo
+
+# Tooling, reports, and deployment state
+*.log
+.coverage
+.coverage.*
+htmlcov/
+.mypy_cache/
+.turbo/
+.vercel/
+dist/
+build/
+
+# Local private keys
+*.pem
+*.key
