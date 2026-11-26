@@ -1,6 +1,6 @@
 # Architecture
 
-FinScope is a modular FastAPI monolith and a separate Next.js App Router frontend. PostgreSQL is the system of record. No queues, LLM clients, paid data feeds or vector services are installed.
+FinScope is a modular FastAPI monolith and a separate Next.js App Router frontend. PostgreSQL is the system of record. Phase 2 adds a PostgreSQL-backed research queue, a Groq provider adapter, LangGraph execution and local embeddings with hybrid retrieval. No Redis or paid embedding API is required.
 
 ```mermaid
 flowchart LR
@@ -36,8 +36,14 @@ Database-backed throttle buckets cap auth attempts by hashed email (10/minute) a
 
 Server components handle page composition and protected profile/session access. Interactive company data uses TanStack Query, centralized typed contracts and mutation invalidation. A Radix Slot/shadcn-style Button primitive provides accessible reusable base controls; native dialogs handle focus and keyboard dismissal for provenance inspection. Recharts receives numeric projections for drawing only; API monetary values remain decimal strings. Tables provide the same values for accessible inspection.
 
-The visual system uses a fixed desktop research sidebar, mobile navigation drawer, restrained green accents, source-oriented cards, honest empty states and responsive charts/tables. No synthetic company data is shipped into live UI. AI capabilities are described as future work only.
+The visual system uses a fixed desktop research sidebar, mobile navigation drawer, restrained green accents, source-oriented cards, honest empty states and responsive charts/tables. No synthetic company data is shipped into live UI. The research workspace exposes persisted jobs, model interpretations and inspectable SEC evidence.
 
 ## Deployment constraints
 
-Single API process/worker is the default. Pacing is shared within that process, and cache fills use PostgreSQL advisory transaction locks across processes. Multiple replicas require aggregate SEC request coordination or appropriately divided rate budgets. Cold external requests remain synchronous in Phase 1 and use bounded timeouts/retries; background refresh can be introduced behind the company service later.
+Run the API and research worker as separate processes. PostgreSQL advisory locks coordinate SEC pacing and cache fills across both processes and replicas. Cold company requests remain synchronous with bounded timeouts/retries; document ingestion and research run in the worker. Production ingress must enforce per-client abuse controls, and worker resources must accommodate the local embedding model.
+
+## Phase 2 extension
+
+See [agent architecture](agent-architecture.md), [RAG pipeline](rag-pipeline.md) and [research jobs](research-jobs.md) for the implemented boundaries. API and worker share verified-TLS SQLAlchemy configuration and database-coordinated SEC pacing. The original cookie/session/BFF architecture remains authoritative. Streaming/export forwarding extends only the research allowlist and preserves Origin/CSRF checks.
+
+Research work executes in a separate leased worker with resumable node snapshots. Reports preserve the exact normalized financial snapshots and quoted evidence rather than depending on mutable current company tables. Frontend research routes reuse the app shell, typed API helpers, financial charts, dialogs and source inspection patterns.

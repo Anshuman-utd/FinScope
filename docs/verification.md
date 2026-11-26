@@ -1,4 +1,53 @@
-# Phase 1 verification
+# Phase 2 verification
+
+Phase 2 was implemented and verified locally in the existing repository before publication. No deployment was performed. Root credentials were preserved and remain ignored. Tests that create/drop schemas or cycle migrations ran only against disposable local `finscope_test`, never the hosted development database.
+
+| Check | Observed result |
+| --- | --- |
+| `make test`: backend deterministic suite | 57 passed, 5 opt-in live skips |
+| Same backend suite on disposable PostgreSQL | 57 passed, 5 opt-in live skips |
+| Vitest | 4 passed |
+| Ruff lint/format, ESLint, strict TypeScript | Passed |
+| Prettier and `git diff --check` | Passed |
+| Next.js production build | Passed, including all new research routes |
+| Playwright desktop/mobile | 16 passed; real test-database authentication, intercepted research/financial responses |
+| Disposable PostgreSQL migrations | Upgrade, Phase 2 downgrade to preserved Phase 1 baseline, re-upgrade passed |
+| Disposable PostgreSQL Alembic metadata check | No new upgrade operations detected |
+| Hosted PostgreSQL | Certificate-verified connection and read queries passed; migration head `6b910fc670ab` verified |
+| Hosted pgvector | Actual vector-distance query passed |
+| Opt-in hosted/Groq/embedding tests | 3 passed, original-HTML test skipped in that invocation |
+| Separate opt-in original SEC HTML test | 1 passed against an actual archive filing |
+| Offline SEC-derived component benchmark | 16/16, zero LLM calls |
+| Final live Groq planner benchmark | 6/6, 7,280 measured tokens |
+
+The hosted database was inspected before mutation and was empty. The reviewed baseline and additive Phase 2 migrations were applied. No hosted tables, accounts or watchlists were dropped. A final hosted `alembic check` schema-reflection query timed out; ordinary verified reads, the installed migration version and earlier live application work succeeded. Local metadata comparison passed. This timeout is not represented as a successful hosted metadata-diff check.
+
+## Actual live research
+
+Manual integration used the configured hosted PostgreSQL, the Groq `openai/gpt-oss-120b` model, original SEC CompanyFacts/submissions/filing HTML, real local MiniLM embeddings and the separately running durable worker. These were actual saved application reports, separately from mocked browser contracts.
+
+- Numerical company research completed through planning, typed tool dispatch, deterministic analysis, generation and verification.
+- Latest Apple filing research completed with four qualitative findings citing substantive original supply-chain/competition passages. It used four logical model calls and 9,983 measured tokens. The evidence dialog exposed accession, period, section, paragraph and original SEC URL.
+- Apple–Microsoft comparison completed with three fiscal periods per company, deterministic comparison calculations and a saved interpretation. It used four logical model calls and 11,903 measured tokens. Period-end differences remain explicit.
+- Research sessions, job events, checkpoints and immutable reports persisted in PostgreSQL. Follow-up jobs created new reports in the same session.
+- Markdown/PDF export endpoints returned authenticated documents. PDF pages were rendered and visually inspected; comparison calculations are included alongside full numerical tables and evidence provenance.
+- Live desktop report/citation views, the mobile report/research form (390×844), tablet research form (768×1024), and research history were inspected. Browser automation covers reload, failure states and download handling.
+
+Live testing exposed double-decoded gzip responses, stale model-selected years, short filing footers polluting retrieval, oversized generation context and unsupported PDF hyphen glyphs. These were corrected. The first RAG attempt produced no accepted findings; the corrected run produced the four cited findings above. A comparison attempt failed at generation before the separate context budget was added; retry then completed. Earlier reports and failures were preserved rather than rewritten.
+
+The final planner result followed earlier 4/6 and 5/6 runs. The six-case result measures only the fixed planner benchmark after prompt corrections, not universal task accuracy. Versioned measurements are in `apps/api/evals/component_results.json` and `planner_results.json`; public SEC-derived snapshots are in `sec_financials.json`. Model behavior and upstream data can change. No API dollar estimate is invented.
+
+## Scope and remaining limits
+
+Financial values use the established annual USD US-GAAP normalization and Decimal calculations. Quarterly filing text/metadata support does not imply quarterly financial-series support. Missing concepts remain unavailable. Numerical prose is withheld conservatively; numerical results live in inspectable tables. Citation identities/scope are deterministic, while qualitative entailment remains model-assisted and requires human review.
+
+Checkpoints are application-owned LangGraph node snapshots, not a native LangGraph saver/time-travel implementation. Mid-node crashes can repeat bounded idempotent work. Retrieval uses bounded exact pgvector cosine plus PostgreSQL full-text/RRF, with actual local cosine fallback; no ANN-scale performance or general recall score is claimed. Parsing/chunking and current available filing history are bounded. Initial model download and CPU encoding require adequate memory and disk.
+
+Public deployment, ingress abuse controls, hosting-specific SSE timeout checks, service supervision and provider spending caps remain operational setup described in `deployment.md`. No email recovery, brokerage integration or investment recommendation engine was added. Dedicated hosted QA accounts and saved reports were preserved. Temporary browser/API QA sessions were logged out, the temporary cookie file was removed, and owned API/web/worker processes were stopped. Local database volumes were preserved; local credentials and generated artifacts are excluded from Git.
+
+---
+
+# Phase 1 verification (historical)
 
 Verified locally on November 26, 2026 (Asia/Kolkata), on macOS with Node 22.21.1, Python 3.12.13 and Docker PostgreSQL 17. No deployment, Git commit or push was performed. GitHub Actions is configured but has not been executed remotely.
 
@@ -38,4 +87,4 @@ Test-only accounts were created in a disposable test database. The manual browse
 
 Only annual USD US-GAAP 10-K/10-K/A financial series are normalized. Quarterly filing metadata is available, but quarterly financial series are deliberately deferred. CompanyFacts does not cover every company/concept, and unsupported values remain unavailable. Financial history is latest-restated, not point-in-time. Recent submissions are supported; full archived filing history is not backfilled.
 
-Session expiration uses fixed-lifetime reauthentication. Email verification/recovery, OAuth, production ingress abuse controls, distributed SEC pacing and deployment infrastructure are outside this phase. The README documents the required deployment settings and operational boundaries. Phase 2 AI features remain unimplemented by design.
+Session expiration uses fixed-lifetime reauthentication. Email verification/recovery, OAuth, production ingress abuse controls, distributed SEC pacing and deployment infrastructure are outside this phase. The README documents the required deployment settings and operational boundaries. These were Phase 1 boundaries; Phase 2 implementation and verification supersede the AI and distributed-pacing limits above.

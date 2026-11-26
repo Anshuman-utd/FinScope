@@ -2,7 +2,7 @@
 
 A financial research workspace built on public SEC EDGAR disclosures. Search US companies, explore source-linked annual financials, inspect calculations and filings, and maintain a private watchlist.
 
-Phase 1 implements the financial data and SaaS foundation. AI research agents, RAG, prices, and investment recommendations are outside this release.
+Phase 2 adds LangGraph research workflows, Groq tool calling, SEC filing RAG, durable worker jobs, streaming progress, company comparisons and saved reports. Stock prices, trade execution and personalized investment recommendations remain outside the product.
 
 ## Run locally
 
@@ -28,6 +28,8 @@ make migrate
 make directory
 ```
 
+For hosted Prisma Postgres, preserve your existing root `.env`; do not copy over configured credentials. Root `.env` takes precedence over `apps/api/.env`, and process environment takes precedence over both. Standard PostgreSQL URL schemes are normalized automatically with verified TLS. Configure `GROQ_API_KEY` and `GROQ_MODEL` (the verified model is `openai/gpt-oss-120b`).
+
 Start these in separate terminals from the root:
 
 ```sh
@@ -37,6 +39,14 @@ make api
 ```sh
 make web
 ```
+
+For AI research, start a third process:
+
+```sh
+make worker
+```
+
+The first filing job downloads and initializes the local embedding model. No worker means research remains queued; the API does not execute expensive ingestion inline.
 
 Open [FinScope](http://localhost:3000), create your own account, search `AAPL`, and open its dashboard. No demo account or financial seed data is installed. The directory also loads on the first search if you omit `make directory`. First-time financial requests can take a few seconds. SEC availability and coverage vary.
 
@@ -67,7 +77,7 @@ docs/                Architecture, methodology, verification and Phase 2 handoff
 
 ## Pages and API
 
-Public: `/`, `/login`, `/signup`. Protected: `/dashboard`, `/companies`, `/companies/[ticker]`, `/watchlist`, `/settings`.
+Public: `/`, `/login`, `/signup`. Protected: `/dashboard`, `/companies`, `/companies/[ticker]`, `/watchlist`, `/settings`, `/research`, `/research/[id]`, `/research/history`, `/compare`, `/reports`, `/reports/[id]`.
 
 All backend business endpoints use `/api/v1`:
 
@@ -84,6 +94,22 @@ All backend business endpoints use `/api/v1`:
 | GET | `/watchlist` | Current user's companies |
 | PUT / DELETE | `/watchlist/{company_id}` | Idempotent save/remove scoped to the session user |
 
+Research endpoints are also authenticated:
+
+| Method | Path | Behavior |
+| --- | --- | --- |
+| POST / GET | `/research/sessions` | Create/enqueue research or list/search history |
+| GET / DELETE | `/research/sessions/{id}` | Owned session, questions, jobs and reports; safe terminal-session deletion |
+| POST | `/research/sessions/{id}/jobs` | Idempotent contextual follow-up |
+| GET | `/research/jobs/{id}` | Persisted status and safe errors |
+| POST | `/research/jobs/{id}/cancel` | Cancel and fence active work |
+| GET | `/research/jobs/{id}/events` | Authenticated SSE, cursor replay and keepalives |
+| POST | `/research/compare` | Deterministic comparison of two or three companies |
+| GET | `/research/reports` or `/research/reports/{id}` | Owned saved reports and immutable evidence |
+| GET | `/research/reports/{id}/export?format=markdown` | Markdown download; `format=pdf` also supported |
+
+Filing ingestion runs inside durable research jobs. There is no arbitrary-URL ingestion endpoint or unrestricted agent execution.
+
 Company and watchlist endpoints require authentication. Write requests require exact `Origin: <WEB_ORIGIN>` and `X-FinScope-Request: 1`. The frontend supplies these through a restricted same-origin proxy. Financial values are decimal strings, not binary floating-point API amounts. Missing metrics are absent from a period's `values`; the UI shows a dash.
 
 ## Configuration
@@ -99,10 +125,12 @@ Company and watchlist endpoints require authentication. Write requests require e
 | `SECURE_COOKIES` | API | `false` locally; mandatory `true` in production |
 | `SESSION_HOURS` | API | Fixed session lifetime; 168 hours, range 1–720 |
 | `SEC_TIMEOUT` | API | HTTPX request timeout, 30 seconds |
-| `SEC_REQUESTS_PER_SECOND` | API | Process-wide pacing, default 3, max 5 |
+| `SEC_REQUESTS_PER_SECOND` | API | Database-coordinated pacing, default 3, max 5 |
 | `DIRECTORY_TTL_HOURS` | API | 168 hours |
 | `FACTS_TTL_HOURS` | API | 24 hours |
 | `FILINGS_TTL_HOURS` | API | 6 hours |
+
+Phase 2 also supports optional `DIRECT_DATABASE_URL` for migrations; `GROQ_API_KEY` / `GROQ_MODEL`; `EMBEDDING_MODEL` / `EMBEDDING_DIMENSIONS`; `VECTOR_ENABLED`; and research duration, document, chunk, token, call, concurrency and lease limits. Defaults and complete names are in `apps/api/.env.example`. A missing Groq key does not break Phase 1, but research fails with an actionable configuration error.
 
 Opaque session tokens are generated with cryptographic randomness; no JWT signing secret is needed. Only SHA-256 token digests are persisted. Configuration and database credentials stay server-side. Local `.env` files and caches are ignored.
 
@@ -149,6 +177,19 @@ Browser tests use actual backend sessions and deterministic browser-intercepted 
 LIVE_SEC_TEST=1 uv run pytest tests/test_live_sec.py -q
 ```
 
+## Research evaluation
+
+```sh
+make evaluate
+cd apps/api
+# Explicitly opt in to live Groq planner measurements:
+uv run python -m app.ai.evaluation --live --output /tmp/finscope-evaluation.json
+# Read-only hosted connectivity/vector, Groq and real local embeddings:
+LIVE_PHASE2_TEST=1 uv run pytest tests/test_phase2_live.py -q
+```
+
+See [agent architecture](docs/agent-architecture.md), [RAG pipeline](docs/rag-pipeline.md), [durable jobs](docs/research-jobs.md), [evaluation](docs/evaluation.md) and [deployment](docs/deployment.md). Benchmark counts are actual measurements with explicit scope; they are not general claims of financial or AI accuracy.
+
 ## Deployment preparation
 
 Nothing is deployed. Build Next.js with `npm ci && npm run build` and host `apps/web` on Vercel. Configure server-only `API_INTERNAL_URL` to your backend's HTTPS URL and set `WEB_ORIGIN` consistently in both applications.
@@ -163,7 +204,7 @@ uv run --no-dev uvicorn app.main:app --host 0.0.0.0 --port "$PORT" --workers 1 -
 
 Set `ENVIRONMENT=production`, `SECURE_COOKIES=true`, HTTPS `WEB_ORIGIN`, real SEC contact and managed PostgreSQL URL. Run migrations once as a release step. Use your database provider's certificate-verified SSL connection settings (asyncpg supports `?ssl=require`; use an SSLContext with provider CA/hostname verification where required). Never disable TLS certificate verification to fix a connection error.
 
-Use one API worker initially. PostgreSQL advisory locks coordinate cache fills across processes, but SEC pacing is process-local and must cover the **aggregate rate across every deployment sharing an egress IP**. Keep the API behind ingress request limits; peer-IP throttling sees the Next.js server when proxied. Add trusted ingress limits before public launch. Cross-domain frontend/backend hosting works through the BFF; browser cookies remain host-only on the frontend, and browsers never contact the backend or SEC directly. Do not switch to cross-origin browser authentication without redesigning cookie and CSRF handling.
+Use one API worker and one separate research worker initially. PostgreSQL advisory locks now coordinate SEC request spacing across API and research workers sharing the same database. Every deployment sharing an egress IP must still share the aggregate budget. Keep the API behind ingress request limits; peer-IP throttling sees the Next.js server when proxied. Add trusted ingress limits before public launch. Cross-domain frontend/backend hosting works through the BFF; browser cookies remain host-only on the frontend, and browsers never contact the backend or SEC directly. Do not switch to cross-origin browser authentication without redesigning cookie and CSRF handling.
 
 ## Troubleshooting and boundaries
 
@@ -171,7 +212,7 @@ Use one API worker initially. PostgreSQL advisory locks coordinate cache fills a
 - SEC 403/429: verify your real User-Agent and lower aggregate request rate. Do not bypass restrictions. Cached data is returned with a stale warning when possible.
 - Origin verification failure: use the same host/port in the browser and both `WEB_ORIGIN` settings; restart Next.js after environment changes.
 - Reauthentication: sessions expire after seven days by default. Sign in again; there is no sliding refresh endpoint, email reset, OAuth, or email verification in this release.
-- Financial coverage: annual USD US-GAAP 10-K/10-K/A only. IFRS, foreign annual forms, company extensions, debt ratios, quarterly financial series and historical submissions archive backfills are deferred. Recent filing metadata includes 10-Q; this does not imply quarterly metric support.
+- Structured financial coverage: annual USD US-GAAP 10-K/10-K/A only. IFRS, foreign annual forms, company extensions, debt ratios, quarterly financial series and historical submissions archive backfills are deferred. Recent filing metadata includes 10-Q; this does not imply quarterly metric support.
 - Directory searches are limited/paginated; removed SEC listings are retained locally to preserve saved-company references. This is a research directory, not a guarantee of current listing status.
 
 See [architecture](docs/architecture.md), [data model](docs/data-model.md), [SEC methodology](docs/sec-integration.md), and [Phase 2 roadmap](docs/roadmap.md).

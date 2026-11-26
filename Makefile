@@ -24,3 +24,9 @@ build:
 	npm run build
 directory:
 	cd apps/api && uv run python -m app.cli
+
+.PHONY: worker evaluate
+worker:
+	cd apps/api && uv run python -m app.workers.research
+evaluate:
+	cd apps/api && uv run python -m app.ai.evaluation

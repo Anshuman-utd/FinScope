@@ -1,61 +1,75 @@
-# SEC ingestion and annual normalization
+# Architecture
 
-Sources: [SEC API documentation](https://www.sec.gov/search-filings/edgar-application-programming-interfaces), [SEC fair access](https://www.sec.gov/about/developer-resources). Only the backend contacts SEC. CompanyFacts is a standardized XBRL source, not a price feed.
+FinScope is a modular FastAPI monolith and a separate Next.js App Router frontend. PostgreSQL is the system of record. Phase 2 adds a PostgreSQL-backed research queue, a Groq provider adapter, LangGraph execution and local embeddings with hybrid retrieval. No Redis or paid embedding API is required.
 
-## Retrieval and freshness
+```mermaid
+flowchart LR
+  Browser -->|same-origin cookie requests| Next[Next.js pages + restricted BFF]
+  Next -->|server-side cookie forwarding| API[FastAPI /api/v1]
+  API --> Auth[Session + ownership services]
+  API --> Companies[Company service + persistent cache]
+  Companies --> SEC[Allowlisted HTTPX SEC client]
+  Companies --> Normalizer[Pure annual normalization + calculations]
+  Auth --> PG[(PostgreSQL)]
+  Companies --> PG
+```
 
-Directory: `www.sec.gov/files/company_tickers_exchange.json`. CompanyFacts: `data.sec.gov/api/xbrl/companyfacts/CIK##########.json`. Submissions: `data.sec.gov/submissions/CIK##########.json`.
+## Boundaries
 
-CIKs are zero-padded to ten digits. Hosts are an explicit HTTPS allowlist and redirects are disabled. A real contact in `SEC_USER_AGENT` is required before retrieval. The shared HTTPX client has connection limits and a 30-second per-request timeout. A lock spaces request starts to 3/s by default, with at most four attempts, exponential backoff and jitter. 429/5xx honor Retry-After (seconds or HTTP date); requests asking for more than 60 seconds fail promptly instead of silently retrying early. 403/404 fail without retries. There are no rotating identities or proxy bypasses.
+`api/v1` owns HTTP semantics, input validation, response contracts and authentication dependencies. `services/auth.py` owns Argon2 and session lifecycle. `services/companies.py` owns cache freshness, synchronization, search and database persistence. `services/sec/client.py` owns HTTP transport, pacing and retries. `services/financials/normalize.py` owns deterministic period selection and calculations; it performs no network/database I/O.
 
-| Data | TTL | Cache behavior |
-| --- | --- | --- |
-| Company directory | 7 days | Local metadata updated in a transaction; paginated searches never request CompanyFacts |
-| Raw financial facts | 24 hours | Persisted by CIK; normalized once per snapshot/company |
-| Submission metadata | 6 hours | Recent annual/quarterly filing records upserted locally |
+The lifespan context owns pooled HTTPX and SQLAlchemy resources and disposes them on shutdown. Database dependencies commit before the response is sent (`scope="function"`) and roll back on failure. Upstream and database failures have actionable status codes. Logs are structured and omit bodies, passwords, cookies and query strings. Use `--no-access-log` in production so Uvicorn does not emit request URLs independently.
 
-On upstream failure, previously cached data can be returned even when expired; every such response is explicitly stale. There is no maximum stale age: the retrieval date is always exposed. No cache means an actionable upstream error. Database failures return 503. Cache fill locks coalesce simultaneous misses in one process and PostgreSQL advisory locks coordinate workers; the latter do not impose a distributed SEC rate budget. Operators must coordinate aggregate rate across all workers/replicas sharing an egress IP.
+## Authentication
 
-`make directory` forces an operator-only directory refresh, with a failing exit status if it only obtained stale data. There is no unauthenticated refresh endpoint. Automatic reads refresh expired financial/submission caches. The recent submissions array is used; older `filings.files` archives are not fetched in Phase 1.
+Registration and login set a 384-bit random opaque token in a host-only HttpOnly, SameSite=Lax cookie. Secure is mandatory in production. PostgreSQL holds only the digest, user ID and fixed expiration. Passwords use Argon2id, hashed and verified in the thread pool. Unknown accounts perform the same password-verification work; login errors are generic. Case-normalized email has a uniqueness constraint, including race handling.
 
-## Deterministic selection
+Sessions persist through reload, expire after 168 hours by default, and are revoked on logout or replaced on another login in the same browser. Expired session rows are purged during new session issuance. Expiration requires reauthentication; there is deliberately no half-implemented refresh-token system. There is no localStorage authentication.
 
-1. Inspect `facts.us-gaap` and documented concepts only. Accept USD observations from 10-K and 10-K/A. Other taxonomy/currency/form coverage is explicitly unavailable. Monetary JSON decimals are read as strings to avoid binary float loss.
-2. Duration candidates require valid actual start/end dates and a 330–380 day span. This accommodates normal and 52/53-week fiscal years; transition/stub periods are excluded. Form/FY labels alone never establish annual duration. Quarterly and YTD facts are excluded.
-3. Group by actual end date; select the most frequently observed valid annual start (stable start-date tie break). Take instant assets/liabilities/equity at precisely that annual end.
-4. For each metric and compatible period/unit, apply concept precedence. Within the selected concept, choose latest filing date, then accession. This includes amendments and comparative restatements in later annual filings. Identical duplicates collapse to one observation; conflicting values with identical winning filing provenance are unavailable. The result is latest-restated history, not data known at the historical date.
-5. The earliest annual filing label associated with the end supplies the original fiscal-year name; subsequent comparative `fy` labels do not rename the period. Always expose actual period dates as the authoritative context.
-6. Normalize six periods internally for five visible periods and first-visible-year growth/average-assets inputs. Store selected reported facts separately from derived metrics with full provenance.
+The BFF forwards cookies only to a configured backend, permits only known API roots and safe path segments, disables caching and redirects, forwards Set-Cookie individually, and rejects mutations without the exact configured public Origin and a custom request header. FastAPI applies the same checks independently; CORS permits one configured origin. A hostile website cannot set the custom header without a successful CORS preflight. GET endpoints have no user-specific mutations (cache population is internal provider synchronization).
 
-Concept precedence (first available per annual period):
+Server layouts verify the session against FastAPI, rather than merely checking cookie presence. API endpoints remain the authoritative authorization layer on every operation. Watchlist queries always use the authenticated user ID; clients cannot supply an owner.
 
-| Metric | US-GAAP concepts in precedence order |
+Database-backed throttle buckets cap auth attempts by hashed email (10/minute) and direct peer IP (30/minute). Advisory locks serialize bucket updates on PostgreSQL. Failed attempts are committed separately. Behind the BFF, peer IP is a shared server address; deployment ingress must provide additional per-client limits. Arbitrary forwarded-IP headers are intentionally ignored. This is a conservative portfolio foundation, not a replacement for ingress abuse protection and account recovery.
+
+## UI and state
+
+Server components handle page composition and protected profile/session access. Interactive company data uses TanStack Query, centralized typed contracts and mutation invalidation. A Radix Slot/shadcn-style Button primitive provides accessible reusable base controls; native dialogs handle focus and keyboard dismissal for provenance inspection. Recharts receives numeric projections for drawing only; API monetary values remain decimal strings. Tables provide the same values for accessible inspection.
+
+The visual system uses a fixed desktop research sidebar, mobile navigation drawer, restrained green accents, source-oriented cards, honest empty states and responsive charts/tables. No synthetic company data is shipped into live UI. AI capabilities are described as future work only.
+
+## Deployment constraints
+
+Single API process/worker is the default. Pacing is shared within that process, and cache fills use PostgreSQL advisory transaction locks across processes. Multiple replicas require aggregate SEC request coordination or appropriately divided rate budgets. Cold external requests remain synchronous in Phase 1 and use bounded timeouts/retries; background refresh can be introduced behind the company service later.
+
+## Phase 2 extension
+
+See [agent architecture](agent-architecture.md), [RAG pipeline](rag-pipeline.md) and [research jobs](research-jobs.md) for the implemented boundaries. API and worker share verified-TLS SQLAlchemy configuration and database-coordinated SEC pacing. The original cookie/session/BFF architecture remains authoritative. Streaming/export forwarding extends only the research allowlist and preserves Origin/CSRF checks.
+
+Research work executes in a separate leased worker with resumable node snapshots. Reports preserve the exact normalized financial snapshots and quoted evidence rather than depending on mutable current company tables. Frontend research routes reuse the app shell, typed API helpers, financial charts, dialogs and source inspection patterns.
+
+## Phase 2 additive revisions
+
+`1fc0215b3454` adds research and filing-document tables. `6b910fc670ab` enables available pgvector support and creates the full-text index. The configured hosted database was inspected as empty, the Phase 1 schema was applied, then these additive revisions were applied. No hosted downgrade/reset was run.
+
+| Table | Ownership and behavior |
 | --- | --- |
-| Revenue | RevenueFromContractWithCustomerExcludingAssessedTax; RevenueFromContractWithCustomerIncludingAssessedTax; Revenues; SalesRevenueNet |
-| Net income | NetIncomeLoss; ProfitLoss |
-| Operating income | OperatingIncomeLoss |
-| Operating cash flow | NetCashProvidedByUsedInOperatingActivities |
-| Capital expenditures | PaymentsToAcquirePropertyPlantAndEquipment |
-| Assets | Assets |
-| Liabilities | Liabilities |
-| Equity | StockholdersEquity; StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest |
+| `research_sessions` | User-owned question, selected companies, title and timestamps |
+| `research_jobs` | User/session ownership, unique session/idempotency key, queue status, attempt count, fenced lease, safe error and timestamps |
+| `research_events` | Ordered, persistent per-job progress/tool/document/terminal events; no secret-bearing prompts |
+| `research_checkpoints` | Per-job JSON graph state and next node; separate from canonical financial facts |
+| `research_reports` | One immutable report per job, user/session foreign keys, exact financial/evidence snapshots and usage |
+| `filing_documents` | Public filing identity, checksum, parser/model/dimension identity, status/error, ingestion timestamp; unique filing/parser/model |
+| `filing_chunks` | Stable hash identity, document/ordinal uniqueness, section/paragraph, text and JSON vector |
 
-Equity fallback can include noncontrolling interests; concept inspection makes this distinction visible. Revenue fallbacks can differ in assessed-tax scope; inspect the concept when comparing issuers. No inferred component sums or proprietary concept mappings are introduced.
+Foreign keys are indexed and cascade with the owning record. The FTS expression index is managed explicitly by its migration and excluded from autogenerate comparison because backend reflection does not round-trip it reliably. Vector similarity uses pgvector casts over stored JSON vectors, with a genuine bounded cosine fallback. An ANN index is not claimed.
 
-## Calculations
+Normalization version `annual-v2` adds operating cash-flow growth through the same deterministic calculation service and changes cache marker identity; earlier report snapshots retain their original version and values. Later updates do not mutate saved research reports.
 
-Python Decimal is used before Numeric(38,8) persistence. API monetary/percentage amounts are decimal strings. Float conversion occurs only for frontend chart coordinates/presentation.
+## Phase 2 document and calculation additions
 
-- Free cash flow = operating cash flow − nonnegative capex, requiring identical actual periods, currency and accession. If the selected inputs come from different filings, FCF is unavailable.
-- Net margin = net income / revenue × 100.
-- Operating margin = operating income / revenue × 100.
-- Revenue growth = (current revenue / prior annual revenue − 1) × 100; requires positive prior revenue and consecutive annual ends 300–430 days apart.
-- ROA = annual net income / average(current assets, prior assets) × 100; requires positive average assets and consecutive annual ends.
+The original SEC transport now supports bounded streamed HTML downloads through the same host allowlist and retry policy. API and separate worker requests share PostgreSQL advisory-lock pacing. See [RAG pipeline](rag-pipeline.md) for parsing, section-aware chunking, model identity and source metadata.
 
-Ratios require compatible monetary units; zero denominators yield unavailable values. Negative income and negative margins remain valid. Missing metrics are never replaced with zero. Debt metrics and standalone quarterly calculations are deferred.
+Operating cash-flow growth follows the existing revenue-growth rule: consecutive compatible annual ends, positive prior operating cash flow, matching monetary units, then `(current / prior - 1) * 100` using Decimal. Missing or nonpositive prior values remain unavailable. The cache/report normalization identity is `annual-v2`.
 
-Every reported value retains provider, CIK, taxonomy/concept, form, accession, filing date, period dates, unit and original filing index URL. Derived values retain formulas and complete input observations. The source dialog exposes both. Primary document links use SEC-provided filenames and validated accessions; missing filenames fall back to an accession-derived SEC index URL.
-
-## Limits
-
-CompanyFacts omits issuer extensions and may not cover a particular business well. Accounting policy changes, restatements and fallback concepts can affect comparability. Fiscal-calendar transitions may leave gaps. This phase conservatively omits unsupported values rather than asserting a complete financial statement. International accounting, durable versioned snapshots and more granular compatibility rules belong in subsequent work.
+Research planning never silently substitutes model-inferred historical years for "latest". Explicit question years are filters; otherwise source services choose actual available periods. Reports still show issuer fiscal ends and comparison limitations.
