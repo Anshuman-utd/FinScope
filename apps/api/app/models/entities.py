@@ -115,3 +115,7 @@ class WatchlistItem(Base):
     user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
     company_id: Mapped[str] = mapped_column(ForeignKey("companies.id", ondelete="CASCADE"))
     created_at: Mapped[datetime] = mapped_column(default=utcnow)
+
+
+# Register Phase 2 tables with the shared metadata.
+from app.models import research as research_models  # noqa: E402, F401

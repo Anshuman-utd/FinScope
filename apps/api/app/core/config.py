@@ -1,14 +1,40 @@
 import re
 from functools import lru_cache
+from pathlib import Path
 from urllib.parse import urlsplit
 
-from pydantic import Field, field_validator, model_validator
+from pydantic import Field, SecretStr, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
-    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
-    database_url: str
+    model_config = SettingsConfigDict(
+        env_file=(
+            Path(__file__).resolve().parents[4] / "apps/api/.env",
+            Path(__file__).resolve().parents[4] / ".env",
+        ),
+        extra="ignore",
+        hide_input_in_errors=True,
+    )
+    database_url: str = Field(repr=False)
+    direct_database_url: str | None = Field(default=None, repr=False)
+    groq_api_key: SecretStr = SecretStr("")
+    groq_model: str = "openai/gpt-oss-120b"
+    llm_max_calls: int = Field(default=6, ge=2, le=12)
+    llm_token_budget: int = Field(default=24000, ge=2000, le=100000)
+    llm_context_chars: int = Field(default=12000, ge=4000, le=30000)
+    llm_timeout: float = Field(default=60, ge=5, le=120)
+    research_timeout: int = Field(default=600, ge=60, le=1800)
+    tool_max_calls: int = Field(default=18, ge=3, le=30)
+    max_documents: int = Field(default=3, ge=1, le=6)
+    max_chunks: int = Field(default=10, ge=1, le=20)
+    embedding_model: str = "sentence-transformers/all-MiniLM-L6-v2"
+    embedding_dimensions: int = Field(default=384, ge=1, le=4096)
+    vector_enabled: bool = True
+    document_max_bytes: int = 15000000
+    worker_lease_seconds: int = Field(default=90, ge=30, le=600)
+    worker_max_attempts: int = Field(default=2, ge=1, le=3)
+    max_jobs_per_user: int = Field(default=2, ge=1, le=5)
     web_origin: str = "http://localhost:3000"
     environment: str = "development"
     secure_cookies: bool = False
@@ -20,9 +46,13 @@ class Settings(BaseSettings):
     facts_ttl_hours: int = Field(default=24, gt=0)
     filings_ttl_hours: int = Field(default=6, gt=0)
 
-    @field_validator("database_url")
+    @field_validator("database_url", "direct_database_url")
     @classmethod
-    def database_driver(cls, value: str) -> str:
+    def database_driver(cls, value: str | None) -> str | None:
+        if value is None:
+            return None
+        if value.startswith(("postgres://", "postgresql://")):
+            value = "postgresql+asyncpg://" + value.split("://", 1)[1]
         if not value.startswith(("postgresql+asyncpg://", "sqlite+aiosqlite://")):
             raise ValueError("Use postgresql+asyncpg:// (SQLite is supported only for tests)")
         return value

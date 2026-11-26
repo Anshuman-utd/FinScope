@@ -32,3 +32,6 @@ build/
 # Local private keys
 *.pem
 *.key
+# Local evaluation results and downloaded model caches
+.eval-results/
+.huggingface/

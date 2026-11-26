@@ -3,16 +3,17 @@
 import asyncio
 
 import httpx
-from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
+from sqlalchemy.ext.asyncio import async_sessionmaker
 
 from app.core.config import get_settings
+from app.db.engine import build_engine
 from app.services.companies import CompanyService
 from app.services.sec.client import SECClient
 
 
 async def refresh():
     settings = get_settings()
-    engine = create_async_engine(settings.database_url)
+    engine = build_engine(settings.database_url)
     try:
         async with httpx.AsyncClient(timeout=settings.sec_timeout) as http:
             service = CompanyService(settings, SECClient(settings, http))
