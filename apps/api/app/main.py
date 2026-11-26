@@ -1,6 +1,7 @@
 import json
 import logging
 from contextlib import asynccontextmanager
+from functools import partial
 from time import monotonic
 from uuid import uuid4
 
@@ -11,15 +12,20 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
-from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
+from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 from starlette.exceptions import HTTPException
 
-from app.api.v1 import auth, companies, watchlist
+from app.api.v1 import auth, companies, research, watchlist
 from app.core.config import Settings, get_settings
+from app.db.engine import build_engine
 from app.db.session import get_db
+from app.rag.embeddings import Embeddings
+from app.rag.service import RetrievalService
 from app.schemas.contracts import HealthOut
 from app.services.companies import CompanyService
+from app.services.research.jobs import distributed_sec_pacer
 from app.services.sec.client import SECClient, SECError
+from app.tools.financial import FinancialTools
 
 logger = logging.getLogger("finscope")
 
@@ -48,7 +54,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         handler.setFormatter(JSONFormatter())
         logger.addHandler(handler)
         logger.setLevel(logging.INFO)
-        engine = create_async_engine(config.database_url, pool_pre_ping=True)
+        engine = build_engine(config.database_url, pool_pre_ping=True)
         app.state.sessions = async_sessionmaker(engine, expire_on_commit=False)
         app.state.settings = config
         async with httpx.AsyncClient(
@@ -58,6 +64,17 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         ) as http:
             app.state.sec = SECClient(config, http)
             app.state.companies = CompanyService(config, app.state.sec)
+            app.state.sec.distributed_pace = (
+                partial(distributed_sec_pacer, app.state.sessions, config.sec_requests_per_second)
+                if config.environment != "test"
+                else None
+            )
+            app.state.retrieval = RetrievalService(
+                config, app.state.sessions, app.state.sec, Embeddings(config)
+            )
+            app.state.financial_tools = FinancialTools(
+                app.state.sessions, app.state.companies, app.state.retrieval
+            )
             try:
                 yield
             finally:
@@ -129,7 +146,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         await db.execute(text("SELECT 1"))
         return {"status": "ok", "database": "connected"}
 
-    for router in (auth.router, companies.router, watchlist.router):
+    for router in (auth.router, companies.router, watchlist.router, research.router):
         app.include_router(router, prefix="/api/v1")
     return app
 
