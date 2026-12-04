@@ -7,6 +7,7 @@ from sqlalchemy import and_, func, or_, select, text
 from app.db.session import utcnow
 from app.models.entities import User
 from app.models.research import ResearchCheckpoint, ResearchEvent, ResearchJob, ResearchSession
+from app.services.research.availability import require_worker
 
 ACTIVE = {"queued", "running"}
 TERMINAL = {"completed", "failed", "cancelled"}
@@ -29,6 +30,7 @@ async def enqueue(db, user_id: str, session: ResearchSession, question: str, key
     )
     if existing:
         return existing
+    await require_worker(db, settings)
     count = await db.scalar(
         select(func.count())
         .select_from(ResearchJob)

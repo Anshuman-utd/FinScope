@@ -1,7 +1,7 @@
 import asyncio
 import json
 from datetime import datetime
-from typing import Any
+from typing import Any, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from fastapi.responses import Response, StreamingResponse
@@ -14,10 +14,28 @@ from app.db.session import get_db, utcnow
 from app.models.entities import User
 from app.models.research import ResearchEvent, ResearchJob, ResearchReport, ResearchSession
 from app.services.auth import current_user
+from app.services.research.availability import POLL_SECONDS, available
 from app.services.research.exports import markdown, pdf
 from app.services.research.jobs import ACTIVE, TERMINAL, enqueue, owned
 
 router = APIRouter(prefix="/research", tags=["Research"])
+
+
+class AvailabilityOut(BaseModel):
+    status: Literal["available", "unavailable"]
+    retry_after_seconds: int = POLL_SECONDS
+
+
+@router.get("/availability", response_model=AvailabilityOut)
+async def availability(
+    request: Request,
+    response: Response,
+    user: User = Depends(current_user),
+    db: AsyncSession = Depends(get_db, scope="function"),
+):
+    response.headers["Cache-Control"] = "no-store"
+    online = await available(db, request.app.state.settings)
+    return AvailabilityOut(status="available" if online else "unavailable")
 
 
 class SessionOut(BaseModel):

@@ -34,6 +34,8 @@ class Settings(BaseSettings):
     document_max_bytes: int = 15000000
     worker_lease_seconds: int = Field(default=90, ge=30, le=600)
     worker_max_attempts: int = Field(default=2, ge=1, le=3)
+    worker_heartbeat_seconds: int = Field(default=12, ge=5, le=30)
+    worker_stale_seconds: int = Field(default=60, ge=30, le=180)
     max_jobs_per_user: int = Field(default=2, ge=1, le=5)
     web_origin: str = "http://localhost:3000"
     environment: str = "development"
@@ -59,6 +61,8 @@ class Settings(BaseSettings):
 
     @model_validator(mode="after")
     def validate_settings(self):
+        if self.worker_stale_seconds < self.worker_heartbeat_seconds * 3:
+            raise ValueError("Worker stale threshold must cover at least three heartbeat intervals")
         origin = urlsplit(self.web_origin)
         if (
             origin.scheme not in {"http", "https"}

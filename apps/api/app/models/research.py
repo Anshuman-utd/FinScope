@@ -18,6 +18,12 @@ from app.db.session import Base, utcnow
 from app.models.entities import uid
 
 
+class WorkerHeartbeat(Base):
+    __tablename__ = "worker_heartbeats"
+    worker_id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    last_seen: Mapped[datetime] = mapped_column(index=True)
+
+
 class ResearchSession(Base):
     __tablename__ = "research_sessions"
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=uid)

@@ -13,6 +13,7 @@ from app.core.config import Settings  # noqa: E402
 from app.db.session import Base, utcnow  # noqa: E402
 from app.main import create_app  # noqa: E402
 from app.models.entities import CacheEntry, Company  # noqa: E402
+from app.models.research import WorkerHeartbeat  # noqa: E402
 
 HEADERS = {"Origin": "http://localhost:3000", "X-FinScope-Request": "1"}
 
@@ -74,6 +75,7 @@ async def stack(tmp_path, facts):
         await conn.run_sync(Base.metadata.create_all)
     sessions = async_sessionmaker(engine, expire_on_commit=False)
     async with sessions() as db:
+        db.add(WorkerHeartbeat(worker_id="test-worker", last_seen=utcnow()))
         db.add(
             Company(
                 id="test-company",

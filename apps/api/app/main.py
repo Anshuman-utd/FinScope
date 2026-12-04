@@ -120,6 +120,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     async def sec_error(request: Request, exc: SECError):
         return JSONResponse({"detail": exc.message}, status_code=exc.status)
 
+    @app.exception_handler(TimeoutError)
+    @app.exception_handler(OSError)
     @app.exception_handler(SQLAlchemyError)
     async def database_error(request: Request, exc: SQLAlchemyError):
         logger.error("database_unavailable")

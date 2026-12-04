@@ -3,6 +3,7 @@
 import asyncio
 from datetime import timedelta
 from functools import partial
+from uuid import uuid4
 
 import httpx
 from sqlalchemy import select
@@ -24,6 +25,7 @@ from app.models.research import (
 from app.rag.embeddings import Embeddings
 from app.rag.service import RetrievalService
 from app.services.companies import CompanyService
+from app.services.research.availability import forget, presence
 from app.services.research.jobs import LeaseLost, claim, distributed_sec_pacer, lease_guard
 from app.services.sec.client import SECClient
 from app.tools.financial import FinancialTools
@@ -153,6 +155,8 @@ async def main():
         companies = CompanyService(settings, sec)
         retrieval = RetrievalService(settings, sessions, sec, Embeddings(settings))
         tools = FinancialTools(sessions, companies, retrieval)
+        worker_id = str(uuid4())
+        liveness = asyncio.create_task(presence(sessions, settings, worker_id))
         try:
             while True:
                 try:
@@ -162,6 +166,13 @@ async def main():
                     # Durable leases survive outages; retry without logging connection strings.
                     await asyncio.sleep(5)
         finally:
+            liveness.cancel()
+            await asyncio.gather(liveness, return_exceptions=True)
+            try:
+                async with asyncio.timeout(3):
+                    await forget(sessions, worker_id)
+            except (SQLAlchemyError, TimeoutError, OSError):
+                pass  # A forced exit or database outage is handled by the stale threshold.
             await provider.close()
             await engine.dispose()
 
