@@ -47,3 +47,7 @@ Run the API and research worker as separate processes. PostgreSQL advisory locks
 See [agent architecture](agent-architecture.md), [RAG pipeline](rag-pipeline.md) and [research jobs](research-jobs.md) for the implemented boundaries. API and worker share verified-TLS SQLAlchemy configuration and database-coordinated SEC pacing. The original cookie/session/BFF architecture remains authoritative. Streaming/export forwarding extends only the research allowlist and preserves Origin/CSRF checks.
 
 Research work executes in a separate leased worker with resumable node snapshots. Reports preserve the exact normalized financial snapshots and quoted evidence rather than depending on mutable current company tables. Frontend research routes reuse the app shell, typed API helpers, financial charts, dialogs and source inspection patterns.
+
+## Worker liveness and public operation
+
+The public frontend/API use Vercel/Render and Prisma Postgres. The current worker is locally operated, with no continuous uptime claim. Independent database-clock heartbeats advertise idle/busy process liveness; authenticated availability gates new jobs after idempotency lookup. Jobs, leases and reports remain durable when presence expires. The UI polls availability and retains saved content during outages. See [worker operations](research-jobs.md) for configuration and failure behavior.
