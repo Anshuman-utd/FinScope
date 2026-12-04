@@ -1,3 +1,31 @@
+# Focused main-branch review — December 4, 2026
+
+Reviewed fetched `origin/main` at `edf2356` against the three reported issues. The validated heartbeat fields (12/60 defaults, bounds and minimum three-interval stale window), API environment examples, and shared `enqueue()` availability guard after idempotency lookup were already present in that revision. They were retained rather than duplicated. The landing-page future-release claim was still present and is corrected without changing layout or styling.
+
+Added configuration/default/environment validation tests and a six-case real API matrix: new-session and follow-up submission with online, offline and stale workers. Online calls accept work; offline/stale calls return 503/Retry-After; rejected sessions roll back; accepted requests can be retried idempotently after workers disappear. Existing authorization, queue preservation, quotas, cancellation and recovery regressions also pass.
+
+| Executed check | Result |
+| --- | --- |
+| `make test`, temporary SQLite | 74 backend passed, 6 intentional skips; 10 frontend unit/BFF passed |
+| Complete backend suite, isolated schemas in a new local PostgreSQL `_test` database | 74 passed, 6 intentional skips |
+| Dedicated local PostgreSQL upgrade and Alembic metadata check | Passed; no new upgrade operations |
+| `make lint` | Ruff lint/format, ESLint and strict TypeScript passed |
+| `make build` | Next.js production build passed |
+| Full Playwright desktop/mobile suite | 26 passed, including the updated landing-page copy |
+| Opt-in actual worker process integration | 1 passed; fresh timestamps observed while idle and while executing a job; authenticated availability online/offline transitions passed |
+
+The new subprocess check executes the unmodified `python -m app.workers.research` entrypoint against a temporary SQLite file owned by the test. It uses the actual 12-second heartbeat interval, holds a loopback Groq SDK fixture request while a job is running, observes a subsequent heartbeat during that execution, and checks clean shutdown removes availability. The fixture intentionally ends the job with a clarification; this is a liveness test, not a live LLM/SEC accuracy or successful-report benchmark. No worker/provider/queue logic is patched. External API keys are replaced with a fixture-only key and provider traffic stays on loopback. API and queue behavior are separately exercised on disposable PostgreSQL.
+
+Reproduce the process check from `apps/api` (about half a minute):
+
+```sh
+env -u TEST_DATABASE_URL RUN_WORKER_PROCESS_TEST=1 uv run pytest tests/test_worker_process.py -q
+```
+
+All PostgreSQL runtime, direct-migration and test URLs for this review were explicitly pinned to a newly created local `_test` database before commands ran. The hosted Prisma database was not connected to, reset or migrated during this review. The six normal-suite skips are the five existing live-provider checks and the explicitly enabled process test above. Owned API/worker processes were stopped and the dedicated local PostgreSQL test database/helper files were removed after verification.
+
+---
+
 # Portfolio polish verification — December 4, 2026
 
 - `make test`: 63 backend tests passed, 5 intentional live skips; 10 Vitest tests passed.
