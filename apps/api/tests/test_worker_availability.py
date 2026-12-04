@@ -19,6 +19,50 @@ async def clear_workers(sessions):
         await db.commit()
 
 
+@pytest.mark.parametrize("state", ["online", "offline", "stale"])
+@pytest.mark.parametrize("followup", [False, True], ids=["new-session", "follow-up"])
+async def test_api_submission_requires_fresh_worker_in_both_paths(stack, state, followup):
+    client, sessions, app = stack
+    await register(client)
+    original = (await client.post("/api/v1/research/sessions", json=body())).json()
+    sid, jid = original["session"]["id"], original["job"]["id"]
+    assert (await client.post(f"/api/v1/research/jobs/{jid}/cancel")).status_code == 200
+    if state == "offline":
+        await clear_workers(sessions)
+    elif state == "stale":
+        async with sessions() as db:
+            worker = await db.get(WorkerHeartbeat, "test-worker")
+            worker.last_seen = await availability.database_time(db) - timedelta(
+                seconds=app.state.settings.worker_stale_seconds + 1
+            )
+            await db.commit()
+    status = await client.get("/api/v1/research/availability")
+    assert status.status_code == 200
+    assert status.headers["cache-control"] == "no-store"
+    assert status.json()["status"] == ("available" if state == "online" else "unavailable")
+    path = f"/api/v1/research/sessions/{sid}/jobs" if followup else "/api/v1/research/sessions"
+    payload = body("fresh-submission-1234")
+    response = await client.post(path, json=payload)
+    if state == "online":
+        expected = 202 if followup else 201
+        assert response.status_code == expected
+        job_id = response.json()["id"] if followup else response.json()["job"]["id"]
+        await clear_workers(sessions)
+        retry = await client.post(path, json=payload)
+        assert retry.status_code == expected
+        assert (retry.json()["id"] if followup else retry.json()["job"]["id"]) == job_id
+    else:
+        assert response.status_code == 503 and response.headers["retry-after"] == "15"
+    async with sessions() as db:
+        assert await db.scalar(select(func.count()).select_from(ResearchJob)) == (
+            2 if state == "online" else 1
+        )
+        assert await db.scalar(select(func.count()).select_from(ResearchSession)) == (
+            2 if state == "online" and not followup else 1
+        )
+        assert (await db.get(ResearchJob, jid)).status == "cancelled"
+
+
 async def test_authenticated_online_offline_stale_and_multiple_workers(stack):
     client, sessions, app = stack
     assert (await client.get("/api/v1/research/availability")).status_code == 401
