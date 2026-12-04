@@ -1,218 +1,134 @@
 # FinScope
 
-A financial research workspace built on public SEC EDGAR disclosures. Search US companies, explore source-linked annual financials, inspect calculations and filings, and maintain a private watchlist.
+**Agentic financial research grounded in SEC disclosures.**
 
-Phase 2 adds LangGraph research workflows, Groq tool calling, SEC filing RAG, durable worker jobs, streaming progress, company comparisons and saved reports. Stock prices, trade execution and personalized investment recommendations remain outside the product.
+[Open the live application](https://fin-scope-coral.vercel.app) · [Architecture](docs/agent-architecture.md) · [Local setup](docs/local-development.md) · [Verification](docs/verification.md)
+
+FinScope turns company filings and annual financial statements into inspectable research. Explore financial history, compare businesses, ask a research question, follow the agent’s execution, and open the original evidence behind a saved report.
+
+**Deployment:** Next.js runs on Vercel, FastAPI on Render, and PostgreSQL on Prisma Postgres. The research worker currently runs locally and is **not continuously available**. The workspace checks actual worker heartbeats and disables new AI research while offline. Company exploration, deterministic comparisons, research history and saved reports remain accessible when the API is available. Render cold starts can delay initial requests.
+
+## What it does
+
+- **Agentic research:** LangGraph plans the question, Groq selects validated financial tools, and explicit workflow stages gather, analyze, draft and verify evidence.
+- **Financial intelligence:** source-linked annual SEC values, Decimal-based growth/margins/cash-flow calculations, and comparisons with fiscal-period alignment notes.
+- **Filing RAG:** SEC HTML/Inline XBRL parsing, local Sentence Transformer embeddings, pgvector cosine and PostgreSQL full-text retrieval fused with reciprocal rank fusion.
+- **Inspectable reports:** qualitative findings with original filing passages, deterministic numerical tables, citation dialogs, and Markdown/PDF exports.
+- **Durable execution:** PostgreSQL jobs, fenced leases, resumable node checkpoints, cancellation, persistent progress events, SSE with status-polling fallback, and contextual follow-ups.
+- **Private workspace:** opaque cookie sessions, ownership checks, saved research history and personal watchlists.
+
+## Product tour and demo
+
+![Completed SEC filing research with inspectable evidence](docs/assets/screenshots/research-report.jpg)
+
+| Financial dashboard | Company comparison |
+| --- | --- |
+| ![Apple annual SEC financials](docs/assets/screenshots/company-financials.jpg) | ![Real Apple and Microsoft comparison](docs/assets/screenshots/company-comparison.jpg) |
+
+These screenshots show the local production build using actual SEC data and previously completed Groq research stored in the application database. They are snapshots, not a guarantee of current worker availability. [Full screenshot gallery and demo guide](docs/demo.md).
+
+**Demo video:** recording pending. The suggested walkthrough covers company financials, citations, research progress, a completed report, comparisons, and the worker’s offline-to-online transition.
+
+## Architecture
+
+```mermaid
+flowchart TD
+  Browser[Browser] --> Web[Next.js on Vercel]
+  Web --> BFF[Restricted same-origin BFF]
+  BFF --> API[FastAPI on Render]
+  API --> PG[(Prisma Postgres)]
+  API --> Financial[SEC financial services + Decimal calculations]
+  Financial --> SEC[SEC EDGAR]
+  Worker[Locally operated Python worker] -->|idle + busy heartbeat / leased jobs| PG
+  Worker --> Graph[LangGraph research workflow]
+  Graph --> Groq[Groq: planning, tool selection, interpretation, support review]
+  Graph --> Financial
+  Graph --> RAG[SEC document parsing + local MiniLM embeddings]
+  RAG --> SEC
+  RAG -->|pgvector + full-text / RRF| PG
+  Graph -->|checkpoints, events, immutable reports| PG
+  PG --> API
+  API -->|SSE progress, saved reports, exports| BFF
+```
+
+The typed graph follows **plan → gather → conditional filing retrieval → analyze → generate → verify**. Model-selected tools are predefined Python functions; financial calculations are deterministic. The model receives bounded evidence and can cite only backend-provided IDs. Citation scope and numerical-prose checks are deterministic; qualitative support review is model-assisted and requires human judgment.
+
+The worker publishes an independent database heartbeat while idle and busy. The authenticated API checks freshness before accepting new jobs; losing availability preserves queued work and existing reports. Job leases and worker liveness are separate concerns. [Worker operations and recovery](docs/research-jobs.md) explain the exact behavior.
+
+## Stack
+
+| Layer | Technologies |
+| --- | --- |
+| Web | Next.js App Router, React, TypeScript, Tailwind CSS, TanStack Query, Recharts |
+| API | Python, FastAPI, Pydantic, SQLAlchemy async, Alembic |
+| AI | LangGraph, Groq (`openai/gpt-oss-120b`), typed local tool calling |
+| Retrieval | Beautiful Soup, Sentence Transformers MiniLM (384 dimensions), PostgreSQL full-text, pgvector |
+| Persistence | PostgreSQL research queue, opaque sessions, checkpoints, events, immutable report snapshots |
+| Verification | Pytest, Ruff, Vitest, Playwright, ESLint, TypeScript, offline/live evaluation commands |
 
 ## Run locally
 
-Requires Node.js 22.12+, npm, Python 3.12+, [uv](https://docs.astral.sh/uv/), and Docker with Compose. The lockfiles pin the tested dependencies. Python 3.12 is the verified backend runtime.
-
-From the repository root:
+Requires Node.js 22.12+, Python 3.12, [uv](https://docs.astral.sh/uv/), and Docker for local PostgreSQL. Preserve existing environment files; the commands below copy examples only when missing.
 
 ```sh
-cp .env.example .env
-cp apps/api/.env.example apps/api/.env
-cp apps/web/.env.example apps/web/.env.local
+cp -n .env.example .env
+cp -n apps/api/.env.example apps/api/.env
+cp -n apps/web/.env.example apps/web/.env.local
+make install
 ```
 
-Set `POSTGRES_PASSWORD` in root `.env` and the matching password in API `DATABASE_URL`. Set `SEC_USER_AGENT` to `FinScope Research ` followed by your real contact email. Example-domain contact addresses are rejected before any SEC request. The web/API origins must match exactly; use `http://localhost:3000` in the browser, rather than `127.0.0.1:3000`.
+Set your own local database password/URL, real SEC contact, and Groq key before continuing. Root `.env` overrides API-local dotenv settings; actual process environment overrides both. Hosted PostgreSQL can be used instead of Docker; keep its TLS verification enabled.
 
 ```sh
-npm ci
-cd apps/api
-uv sync --locked --python 3.12
-cd ../..
-docker compose up -d db
+make db          # local PostgreSQL only
 make migrate
-make directory
+make directory  # optional: cache SEC company directory
 ```
 
-For hosted Prisma Postgres, preserve your existing root `.env`; do not copy over configured credentials. Root `.env` takes precedence over `apps/api/.env`, and process environment takes precedence over both. Standard PostgreSQL URL schemes are normalized automatically with verified TLS. Configure `GROQ_API_KEY` and `GROQ_MODEL` (the verified model is `openai/gpt-oss-120b`).
-
-Start these in separate terminals from the root:
+In three separate terminals:
 
 ```sh
 make api
-```
-
-```sh
+make worker
 make web
 ```
 
-For AI research, start a third process:
+Open [localhost:3000](http://localhost:3000), create an account, and explore a company. First document ingestion downloads the local embedding model. The API and worker must use the same database. See [complete setup, test-database safety and troubleshooting](docs/local-development.md).
 
-```sh
-make worker
-```
+| Setting | Example / purpose |
+| --- | --- |
+| `DATABASE_URL` | `postgresql+asyncpg://USER:PASSWORD@localhost:5432/finscope` |
+| `DIRECT_DATABASE_URL` | Optional direct migration URL when using a transaction pooler |
+| `SEC_USER_AGENT` | `FinScope Research YOUR_REAL_CONTACT_EMAIL` |
+| `GROQ_API_KEY` / `GROQ_MODEL` | Server-only key / `openai/gpt-oss-120b` |
+| `WEB_ORIGIN` | `http://localhost:3000`; public HTTPS origin in production |
+| `API_INTERNAL_URL` | Server-only backend origin, locally `http://127.0.0.1:8000` |
+| `WORKER_HEARTBEAT_SECONDS` / `WORKER_STALE_SECONDS` | Defaults: `12` / `60`; same settings on API and worker |
 
-The first filing job downloads and initializes the local embedding model. No worker means research remains queued; the API does not execute expensive ingestion inline.
+Complete settings and bounded execution defaults: [API environment example](apps/api/.env.example). Credentials, model caches and local artifacts are ignored by Git.
 
-Open [FinScope](http://localhost:3000), create your own account, search `AAPL`, and open its dashboard. No demo account or financial seed data is installed. The directory also loads on the first search if you omit `make directory`. First-time financial requests can take a few seconds. SEC availability and coverage vary.
-
-API documentation: [Swagger UI](http://127.0.0.1:8000/docs). Readiness: [health](http://127.0.0.1:8000/api/v1/health). `docker compose stop` preserves local PostgreSQL data.
-
-## Repository
-
-```text
-apps/api/
-  app/api/v1/         HTTP endpoints and explicit response contracts
-  app/core/           Typed environment configuration
-  app/db/, models/    Async SQLAlchemy sessions and persistent entities
-  app/schemas/        Pydantic request and response schemas
-  app/services/       Authentication, company synchronization and caching
-    sec/              Allowlisted, paced HTTPX client
-    financials/       Annual observation selection and Decimal calculations
-  alembic/            Versioned schema migration
-  tests/              Deterministic isolated API, SEC and financial tests
-apps/web/
-  src/app/            Next.js App Router pages, server auth guard and BFF routes
-  src/components/     Workspace, authentication, company views, charts and UI
-  src/lib/            Typed API client, formatting, server session verification
-  tests/              Playwright desktop/mobile smoke tests
-  AGENTS.md           Next.js-generated local framework guidance
-.github/workflows/    Essential CI checks
-docs/                Architecture, methodology, verification and Phase 2 handoff
-```
-
-## Pages and API
-
-Public: `/`, `/login`, `/signup`. Protected: `/dashboard`, `/companies`, `/companies/[ticker]`, `/watchlist`, `/settings`, `/research`, `/research/[id]`, `/research/history`, `/compare`, `/reports`, `/reports/[id]`.
-
-All backend business endpoints use `/api/v1`:
-
-| Method | Path | Behavior |
-| --- | --- | --- |
-| GET | `/health` | Checks database connectivity |
-| POST | `/auth/register`, `/auth/login` | Creates an opaque cookie session |
-| GET | `/auth/me` | Returns the authenticated profile |
-| POST | `/auth/logout` | Revokes the current session |
-| GET | `/companies/search?q=&offset=0&limit=20` | Locally cached ticker/name search |
-| GET | `/companies/{ticker}` | Company directory metadata |
-| GET | `/companies/{ticker}/financials` | Five annual periods, reported and derived metrics, provenance, freshness |
-| GET | `/companies/{ticker}/filings?offset=0&limit=20` | Cached recent 10-K/10-Q metadata and original links |
-| GET | `/watchlist` | Current user's companies |
-| PUT / DELETE | `/watchlist/{company_id}` | Idempotent save/remove scoped to the session user |
-
-Research endpoints are also authenticated:
-
-| Method | Path | Behavior |
-| --- | --- | --- |
-| POST / GET | `/research/sessions` | Create/enqueue research or list/search history |
-| GET / DELETE | `/research/sessions/{id}` | Owned session, questions, jobs and reports; safe terminal-session deletion |
-| POST | `/research/sessions/{id}/jobs` | Idempotent contextual follow-up |
-| GET | `/research/jobs/{id}` | Persisted status and safe errors |
-| POST | `/research/jobs/{id}/cancel` | Cancel and fence active work |
-| GET | `/research/jobs/{id}/events` | Authenticated SSE, cursor replay and keepalives |
-| POST | `/research/compare` | Deterministic comparison of two or three companies |
-| GET | `/research/reports` or `/research/reports/{id}` | Owned saved reports and immutable evidence |
-| GET | `/research/reports/{id}/export?format=markdown` | Markdown download; `format=pdf` also supported |
-
-Filing ingestion runs inside durable research jobs. There is no arbitrary-URL ingestion endpoint or unrestricted agent execution.
-
-Company and watchlist endpoints require authentication. Write requests require exact `Origin: <WEB_ORIGIN>` and `X-FinScope-Request: 1`. The frontend supplies these through a restricted same-origin proxy. Financial values are decimal strings, not binary floating-point API amounts. Missing metrics are absent from a period's `values`; the UI shows a dash.
-
-## Configuration
-
-| Variable | Where | Purpose / default |
-| --- | --- | --- |
-| `POSTGRES_PASSWORD` | Root | Required by local Docker Compose |
-| `DATABASE_URL` | API | Required `postgresql+asyncpg://` connection URL |
-| `WEB_ORIGIN` | API and web | Exact public origin; development default `http://localhost:3000` |
-| `API_INTERNAL_URL` | Web server | Backend origin; default `http://127.0.0.1:8000` |
-| `SEC_USER_AGENT` | API | Project identity and real developer contact; required for live ingestion |
-| `ENVIRONMENT` | API | `development`, `test`, or `production` |
-| `SECURE_COOKIES` | API | `false` locally; mandatory `true` in production |
-| `SESSION_HOURS` | API | Fixed session lifetime; 168 hours, range 1–720 |
-| `SEC_TIMEOUT` | API | HTTPX request timeout, 30 seconds |
-| `SEC_REQUESTS_PER_SECOND` | API | Database-coordinated pacing, default 3, max 5 |
-| `DIRECTORY_TTL_HOURS` | API | 168 hours |
-| `FACTS_TTL_HOURS` | API | 24 hours |
-| `FILINGS_TTL_HOURS` | API | 6 hours |
-
-Phase 2 also supports optional `DIRECT_DATABASE_URL` for migrations; `GROQ_API_KEY` / `GROQ_MODEL`; `EMBEDDING_MODEL` / `EMBEDDING_DIMENSIONS`; `VECTOR_ENABLED`; and research duration, document, chunk, token, call, concurrency and lease limits. Defaults and complete names are in `apps/api/.env.example`. A missing Groq key does not break Phase 1, but research fails with an actionable configuration error.
-
-Opaque session tokens are generated with cryptographic randomness; no JWT signing secret is needed. Only SHA-256 token digests are persisted. Configuration and database credentials stay server-side. Local `.env` files and caches are ignored.
-
-## Checks
+## Tests and AI evaluation
 
 ```sh
 make test
 make lint
 make build
-npm run format:check -w apps/web
-```
-
-Fast unit/API tests use a new temporary SQLite database per test, never the configured development database. To run the same suite on PostgreSQL:
-
-```sh
-docker compose exec db createdb -U finscope finscope_test
-cd apps/api
-TEST_DATABASE_URL='postgresql+asyncpg://finscope:YOUR_PASSWORD@localhost:5432/finscope_test' uv run pytest
-```
-
-**The PostgreSQL test adapter creates and drops a unique isolated schema per test. Use a dedicated disposable database ending in `_test`.** Browser tests create accounts in its default schema.
-
-Browser form and unauthenticated smoke tests:
-
-```sh
-cd apps/web
-npx playwright install chromium
-npm run test:e2e
-```
-
-The authenticated browser smoke test requires an API on a disposable database. Stop any web server on port 3000 first. Migrate `finscope_test`, run its API on 8001, and point the Playwright-started web server at it:
-
-```sh
-# Terminal 1, apps/api (substitute your password)
-DATABASE_URL='postgresql+asyncpg://finscope:YOUR_PASSWORD@localhost:5432/finscope_test' uv run alembic upgrade head
-DATABASE_URL='postgresql+asyncpg://finscope:YOUR_PASSWORD@localhost:5432/finscope_test' uv run uvicorn app.main:app --host 127.0.0.1 --port 8001
-# Terminal 2, root
-API_INTERNAL_URL=http://127.0.0.1:8001 E2E_API_URL=http://127.0.0.1:8001 npm run test:e2e -w apps/web
-```
-
-Browser tests use actual backend sessions and deterministic browser-intercepted financial contracts. They create disposable test accounts; they do not contact SEC. Live SEC verification is separately recorded in [verification](docs/verification.md). To repeat the opt-in live check from `apps/api` with a real SEC contact configured:
-
-```sh
-LIVE_SEC_TEST=1 uv run pytest tests/test_live_sec.py -q
-```
-
-## Research evaluation
-
-```sh
 make evaluate
-cd apps/api
-# Explicitly opt in to live Groq planner measurements:
-uv run python -m app.ai.evaluation --live --output /tmp/finscope-evaluation.json
-# Read-only hosted connectivity/vector, Groq and real local embeddings:
-LIVE_PHASE2_TEST=1 uv run pytest tests/test_phase2_live.py -q
 ```
 
-See [agent architecture](docs/agent-architecture.md), [RAG pipeline](docs/rag-pipeline.md), [durable jobs](docs/research-jobs.md), [evaluation](docs/evaluation.md) and [deployment](docs/deployment.md). Benchmark counts are actual measurements with explicit scope; they are not general claims of financial or AI accuracy.
+The recorded Phase 2 baseline passed 57 backend tests, 4 frontend unit tests and 16 desktop/mobile browser tests. The offline component benchmark passed 16/16 cases with no LLM calls; a six-case live planner run passed 6/6 using 7,280 measured tokens. These are scoped historical measurements, **not a general financial accuracy or hallucination score**. [Verification](docs/verification.md) records the latest polish checks separately; [evaluation](docs/evaluation.md) documents reproduction and opt-in live tests.
 
-## Deployment preparation
+Normal tests isolate their database and mock external providers. Destructive schema/migration tests belong only in a disposable database ending in `_test`, never hosted development/production PostgreSQL.
 
-Nothing is deployed. Build Next.js with `npm ci && npm run build` and host `apps/web` on Vercel. Configure server-only `API_INTERNAL_URL` to your backend's HTTPS URL and set `WEB_ORIGIN` consistently in both applications.
+## Deployment and limits
 
-For the API, from `apps/api`:
+The public frontend/API are deployed; the local worker must be running for new AI research. Apply reviewed migrations before rolling out API/worker changes. Production requires consistent origins, secure cookies, verified database TLS, ingress abuse controls and provider spending limits. An always-running hosted worker is a future operational upgrade, not a current capability. [Deployment and release checklist](docs/deployment.md).
 
-```sh
-uv sync --locked --no-dev
-uv run --no-dev alembic upgrade head
-uv run --no-dev uvicorn app.main:app --host 0.0.0.0 --port "$PORT" --workers 1 --no-access-log
-```
+- Structured metrics cover annual USD US-GAAP financials; quarterly filing text does not imply quarterly financial-series support.
+- SEC coverage, provider rate limits and account-level model quotas can produce partial results or actionable failures.
+- Parsing and exact vector search are bounded; no ANN-scale performance or general retrieval-recall claim is made.
+- Checkpoints resume at application-owned LangGraph node boundaries; interrupted nodes can repeat bounded idempotent work.
+- A fresh heartbeat indicates worker liveness, not guaranteed SEC/Groq availability or successful completion.
+- Interpretations require source review. FinScope provides research and education, not personalized investment advice or trade execution.
 
-Set `ENVIRONMENT=production`, `SECURE_COOKIES=true`, HTTPS `WEB_ORIGIN`, real SEC contact and managed PostgreSQL URL. Run migrations once as a release step. Use your database provider's certificate-verified SSL connection settings (asyncpg supports `?ssl=require`; use an SSLContext with provider CA/hostname verification where required). Never disable TLS certificate verification to fix a connection error.
-
-Use one API worker and one separate research worker initially. PostgreSQL advisory locks now coordinate SEC request spacing across API and research workers sharing the same database. Every deployment sharing an egress IP must still share the aggregate budget. Keep the API behind ingress request limits; peer-IP throttling sees the Next.js server when proxied. Add trusted ingress limits before public launch. Cross-domain frontend/backend hosting works through the BFF; browser cookies remain host-only on the frontend, and browsers never contact the backend or SEC directly. Do not switch to cross-origin browser authentication without redesigning cookie and CSRF handling.
-
-## Troubleshooting and boundaries
-
-- Database unavailable: start Docker, check `docker compose ps`, password and URL, then run migrations. Health returns 503 when the database cannot be reached.
-- SEC 403/429: verify your real User-Agent and lower aggregate request rate. Do not bypass restrictions. Cached data is returned with a stale warning when possible.
-- Origin verification failure: use the same host/port in the browser and both `WEB_ORIGIN` settings; restart Next.js after environment changes.
-- Reauthentication: sessions expire after seven days by default. Sign in again; there is no sliding refresh endpoint, email reset, OAuth, or email verification in this release.
-- Structured financial coverage: annual USD US-GAAP 10-K/10-K/A only. IFRS, foreign annual forms, company extensions, debt ratios, quarterly financial series and historical submissions archive backfills are deferred. Recent filing metadata includes 10-Q; this does not imply quarterly metric support.
-- Directory searches are limited/paginated; removed SEC listings are retained locally to preserve saved-company references. This is a research directory, not a guarantee of current listing status.
-
-See [architecture](docs/architecture.md), [data model](docs/data-model.md), [SEC methodology](docs/sec-integration.md), and [Phase 2 roadmap](docs/roadmap.md).
+Next improvements: continuous worker hosting, broader retrieval evaluation, parser/period coverage, and operational monitoring. [API reference](docs/api.md) · [RAG pipeline](docs/rag-pipeline.md) · [Data model](docs/data-model.md).

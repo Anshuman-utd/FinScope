@@ -1,3 +1,25 @@
+# Portfolio polish verification — December 4, 2026
+
+- `make test`: 63 backend tests passed, 5 intentional live skips; 10 Vitest tests passed.
+- Same backend suite on isolated schemas in local PostgreSQL `finscope_test`: 63 passed, 5 skipped.
+- `make lint`: Ruff lint/format, ESLint and strict TypeScript passed.
+- `make build`: Next.js production build passed.
+- Playwright: 24 desktop/mobile tests passed, including worker offline/online recovery, failed checks, saved report access, follow-up blocking, SSE failure/polling completion and real authenticated BFF availability access. The financial comparison was additionally checked offline on both devices (2 passed).
+- Local additive migration upgrade, downgrade of only the new heartbeat table, re-upgrade and Alembic consistency check passed after explicitly pinning both database URLs to `finscope_test`.
+- Real worker process against the disposable database: offline → available while idle → still fresh after another heartbeat → unavailable after graceful shutdown passed. No queued work or live provider calls were involved in this process check.
+- Hosted migration revision `93c2d71a804e` was verified. No worker host, UUID or credentials are returned by the new authenticated API.
+- After removing the unused Python pgvector client, the hosted read-only vector connectivity test passed (1 passed); the actual PostgreSQL extension and SQL retrieval path remain available.
+- The public Vercel URL returned HTTP 200 and the expected FinScope title. Public hosting provider configuration is reported from the owner’s supplied deployment state; hosting dashboards and post-push redeploys are not claimed as independently verified.
+- Eight authentic JPEG screenshots were captured and reviewed from the local production build with actual SEC data, existing saved Groq reports and persisted events. Mobile offline layout was inspected at 390×844. No browser interception or synthetic financial/report data was used in those images. See [demo guide](demo.md).
+
+A migration-targeting mistake occurred during initial checks: overriding only the runtime database URL left a dotenv `DIRECT_DATABASE_URL` active, so an up/down/up cycle recreated the newly introduced heartbeat table on the hosted database. It did not target user, company, watchlist, job, checkpoint, event, filing or report tables. The direct URL override was corrected, the cycle was rerun against local `finscope_test`, and both test/setup docs now explicitly require overriding both URLs for disposable migration work. The hosted heartbeat migration is left at the new head.
+
+Owned local API/web/test-worker processes were stopped after verification, dedicated QA login sessions were revoked, and temporary credential/helper files were removed. Local database volumes and unrelated services were preserved.
+
+This polish pass does not rerun or reinterpret the historical live-model benchmark as new accuracy evidence. Normal CI still avoids live SEC/Groq calls. The local worker is not continuously hosted; a fresh heartbeat does not prove provider readiness or guarantee job completion. Render cold-start timing and hosting-specific streaming limits remain operational constraints.
+
+---
+
 # Phase 2 verification
 
 Phase 2 was implemented and verified locally in the existing repository before publication. No deployment was performed. Root credentials were preserved and remain ignored. Tests that create/drop schemas or cycle migrations ran only against disposable local `finscope_test`, never the hosted development database.
