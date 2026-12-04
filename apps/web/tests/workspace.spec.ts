@@ -29,6 +29,20 @@ const reported = (metric: string, value: string) => ({
     url: "https://www.sec.gov/Archives/edgar/data/1/000000000123000001/0000000001-23-000001-index.html",
   },
 });
+test("landing page describes implemented research and its worker requirement", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await expect(page.locator(".landing-cta")).toContainText(
+    "LangGraph-powered AI research and SEC filing RAG",
+  );
+  await expect(page.locator(".landing-cta")).toContainText(
+    "New research is available when the worker is online",
+  );
+  await expect(page.locator(".landing-cta")).not.toContainText(
+    "planned for a future release",
+  );
+});
 test("signup form validates input and password visibility", async ({
   page,
 }) => {

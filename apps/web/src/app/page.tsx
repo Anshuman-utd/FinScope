@@ -160,8 +160,9 @@ export default function Landing() {
               Grounded in evidence.
             </h2>
             <p>
-              Financial fundamentals today. Evidence-backed AI research is
-              planned for a future release.
+              Use LangGraph-powered AI research and SEC filing RAG to build
+              source-backed reports. New research is available when the worker
+              is online; saved reports remain accessible.
             </p>
           </div>
           <Button asChild>
