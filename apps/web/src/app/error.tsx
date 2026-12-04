@@ -11,7 +11,7 @@ export default function ErrorPage({
       <ErrorState
         error={
           new Error(
-            "The workspace is temporarily unavailable. Check that the API and database are running.",
+            "The workspace is temporarily unavailable or starting up. Your saved data is preserved. Please try again shortly.",
           )
         }
         retry={reset}

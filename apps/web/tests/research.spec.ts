@@ -126,6 +126,9 @@ async function authenticate(page: Page, request: APIRequestContext) {
     .addCookies([
       { name: "finscope_session", value: token, url: "http://localhost:3000" },
     ]);
+  await page.route("**/api/v1/research/availability", (route) =>
+    route.fulfill({ json: { status: "available", retry_after_seconds: 15 } }),
+  );
 }
 test("research pages require authentication", async ({ page }) => {
   for (const path of [
@@ -257,6 +260,9 @@ test("comparison selects companies and renders period-aware values", async ({
   request,
 }) => {
   await authenticate(page, request);
+  await page.route("**/api/v1/research/availability", (route) =>
+    route.fulfill({ json: { status: "unavailable", retry_after_seconds: 15 } }),
+  );
   const other = {
     ...financials.company,
     id: "company-2",
@@ -305,4 +311,141 @@ test("comparison selects companies and renders period-aware values", async ({
     page.getByText("Fiscal year ends differ. Missing values are not zero."),
   ).toBeVisible();
   await expect(page.locator(".recharts-surface").first()).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Research this comparison" }),
+  ).toBeDisabled();
+});
+
+test("availability blocks offline work, recovers online, and fails closed on API outages", async ({
+  page,
+  request,
+}) => {
+  await authenticate(page, request);
+  let state = "unavailable",
+    submissions = 0;
+  await page.route("**/api/v1/research/availability", (route) =>
+    state === "error"
+      ? route.fulfill({
+          status: 503,
+          contentType: "text/html",
+          body: "<html>Cold start</html>",
+        })
+      : route.fulfill({ json: { status: state, retry_after_seconds: 15 } }),
+  );
+  await page.route("**/api/v1/research/sessions", (route) => {
+    submissions++;
+    return route.fulfill({ status: 503, json: { detail: "offline" } });
+  });
+  await page.goto("/research");
+  await page
+    .getByRole("textbox", { name: "Research question", exact: true })
+    .fill("Analyze the latest Apple financials");
+  await expect(
+    page.getByRole("button", { name: "Start research", exact: true }),
+  ).toBeDisabled();
+  await expect(
+    page
+      .getByRole("status")
+      .filter({ hasText: "AI Research is temporarily unavailable" }),
+  ).toBeVisible();
+  expect(submissions).toBe(0);
+  state = "available";
+  await page.getByRole("button", { name: "Check again" }).click();
+  await expect(
+    page.getByRole("button", { name: "Start research", exact: true }),
+  ).toBeEnabled();
+  state = "error";
+  await page.reload();
+  await expect(
+    page.getByText("We couldn’t check AI Research availability.", {
+      exact: false,
+    }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Start research", exact: true }),
+  ).toBeDisabled();
+  state = "available";
+  await page.getByRole("button", { name: "Check again" }).click();
+  await expect(
+    page.getByRole("button", { name: "Start research", exact: true }),
+  ).toBeEnabled();
+});
+
+test("saved reports remain readable while offline and follow-ups are blocked", async ({
+  page,
+  request,
+}) => {
+  await authenticate(page, request);
+  await page.route("**/api/v1/research/availability", (route) =>
+    route.fulfill({ json: { status: "unavailable", retry_after_seconds: 15 } }),
+  );
+  await page.route(`**/api/v1/research/sessions/${sessionId}`, (route) =>
+    route.fulfill({
+      json: {
+        session,
+        jobs: [{ ...job, status: "completed" }],
+        reports: [report],
+      },
+    }),
+  );
+  await page.route(`**/api/v1/research/jobs/${jobId}/events`, (route) =>
+    route.abort(),
+  );
+  await page.goto(`/research/${sessionId}`);
+  await expect(
+    page.getByRole("heading", { name: report.title, exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByLabel("Follow-up question", { exact: true }),
+  ).toBeDisabled();
+  await expect(
+    page.getByRole("button", { name: "Research follow-up", exact: true }),
+  ).toBeDisabled();
+});
+
+test("polling completes a job when the SSE connection fails", async ({
+  page,
+  request,
+}) => {
+  await authenticate(page, request);
+  let reads = 0;
+  await page.route(`**/api/v1/research/sessions/${sessionId}`, (route) => {
+    reads++;
+    return route.fulfill({
+      json: {
+        session,
+        jobs: [{ ...job, status: reads > 1 ? "completed" : "running" }],
+        reports: reads > 1 ? [report] : [],
+      },
+    });
+  });
+  await page.route(`**/api/v1/research/jobs/${jobId}/events`, (route) =>
+    route.abort(),
+  );
+  await page.goto(`/research/${sessionId}`);
+  await expect(
+    page.getByRole("heading", { name: report.title, exact: true }),
+  ).toBeVisible({ timeout: 15000 });
+  expect(reads).toBeGreaterThan(1);
+});
+
+test("availability BFF requires a real authenticated backend session", async ({
+  page,
+  request,
+}) => {
+  test.skip(
+    !process.env.E2E_API_URL,
+    "Requires a disposable local API database",
+  );
+  expect(
+    (await page.request.get("/api/v1/research/availability")).status(),
+  ).toBe(401);
+  await authenticate(page, request);
+  await page.unroute("**/api/v1/research/availability");
+  const response = await page.request.get("/api/v1/research/availability");
+  expect(response.status()).toBe(200);
+  expect(await response.json()).toEqual({
+    status: "unavailable",
+    retry_after_seconds: 15,
+  });
 });

@@ -17,6 +17,10 @@ import { researchApi } from "@/lib/research-api";
 import { Button } from "@/components/ui/button";
 import { ErrorState, LoadingState } from "@/components/ui/states";
 import { ReportView } from "./report-view";
+import {
+  WorkerAvailability,
+  useResearchAvailability,
+} from "./worker-availability";
 import type { ProgressEvent, ResearchJob } from "@/types/research";
 const active = (job?: ResearchJob) =>
   job && ["queued", "running"].includes(job.status);
@@ -27,7 +31,14 @@ function Timeline({ job }: { job: ResearchJob }) {
   useEffect(() => {
     const source = new EventSource(`/api/v1/research/jobs/${job.id}/events`);
     source.onopen = () => setConnection("Connected");
-    source.onerror = () => setConnection("Reconnecting");
+    source.onerror = () => {
+      if (["queued", "running"].includes(job.status)) {
+        setConnection("Reconnecting · checking job status periodically");
+      } else {
+        source.close();
+        setConnection("Live stream ended · saved job status shown");
+      }
+    };
     source.addEventListener("progress", (event) => {
       try {
         const data = JSON.parse((event as MessageEvent).data) as ProgressEvent;
@@ -48,7 +59,7 @@ function Timeline({ job }: { job: ResearchJob }) {
       }
     });
     return () => source.close();
-  }, [job.id, job.session_id, client]);
+  }, [job.id, job.session_id, job.status, client]);
   const cancel = useMutation({
     mutationFn: () => researchApi.cancel(job.id),
     onSuccess: () => {
@@ -126,6 +137,7 @@ function Timeline({ job }: { job: ResearchJob }) {
   );
 }
 export function ResearchSessionView({ id }: { id: string }) {
+  const availability = useResearchAvailability();
   const client = useQueryClient(),
     [question, setQuestion] = useState("");
   const detail = useQuery({
@@ -168,6 +180,13 @@ export function ResearchSessionView({ id }: { id: string }) {
         {job && <span className={`badge job-${job.status}`}>{job.status}</span>}
       </div>
       {job && <Timeline key={job.id} job={job} />}
+      {detail.isRefetchError && (
+        <div className="notice" role="alert">
+          We couldn’t refresh this job. Your last saved progress is shown;
+          retrying automatically.
+        </div>
+      )}
+      <WorkerAvailability availability={availability} />
       {job?.error && (
         <div className="notice" role="alert">
           <AlertCircle size={16} />
@@ -186,7 +205,12 @@ export function ResearchSessionView({ id }: { id: string }) {
         <form
           onSubmit={(event) => {
             event.preventDefault();
-            if (question.trim().length >= 10) submit.mutate();
+            if (
+              availability.available &&
+              !active(job) &&
+              question.trim().length >= 10
+            )
+              submit.mutate();
           }}
         >
           <label className="sr-only" htmlFor="follow-up">
@@ -199,12 +223,15 @@ export function ResearchSessionView({ id }: { id: string }) {
             value={question}
             onChange={(e) => setQuestion(e.target.value)}
             placeholder="What should we investigate next?"
-            disabled={!!active(job)}
+            disabled={!!active(job) || !availability.available}
           />
           <Button
             type="submit"
             disabled={
-              !!active(job) || submit.isPending || question.trim().length < 10
+              !!active(job) ||
+              submit.isPending ||
+              question.trim().length < 10 ||
+              !availability.available
             }
           >
             {submit.isPending ? (

@@ -17,28 +17,47 @@ export async function request<T>(
   path: string,
   method = "GET",
   body?: unknown,
+  timeoutMs = 90000,
 ): Promise<T> {
-  const response = await fetch(`/api/v1${path}`, {
-    method,
-    credentials: "same-origin",
-    headers: { "Content-Type": "application/json", "X-FinScope-Request": "1" },
-    body: body === undefined ? undefined : JSON.stringify(body),
-  });
-  const data = await response.json();
+  let response: Response;
+  try {
+    response = await fetch(`/api/v1${path}`, {
+      method,
+      credentials: "same-origin",
+      headers: {
+        "Content-Type": "application/json",
+        "X-FinScope-Request": "1",
+      },
+      body: body === undefined ? undefined : JSON.stringify(body),
+      signal: AbortSignal.timeout(timeoutMs),
+    });
+  } catch {
+    throw new ApiError(
+      "The service could not be reached or is taking too long. It may be starting up. Please try again shortly.",
+      503,
+    );
+  }
+  // Hosting proxies may return HTML during cold starts/outages.
+  const data = await response.json().catch(() => null);
   if (!response.ok) {
     if (response.status === 401 && !path.startsWith("/auth/"))
       window.location.replace(
         new URL("/login", window.location.origin).toString(),
       );
     throw new ApiError(
-      Array.isArray(data.errors)
+      Array.isArray(data?.errors)
         ? data.errors.map((e: { message: string }) => e.message).join(". ")
-        : typeof data.detail === "string"
+        : typeof data?.detail === "string"
           ? data.detail
-          : "Something went wrong. Please try again.",
+          : "The service is temporarily unavailable or starting up. Please try again shortly.",
       response.status,
     );
   }
+  if (data === null)
+    throw new ApiError(
+      "The service returned an unreadable response. Please try again shortly.",
+      502,
+    );
   return data as T;
 }
 export const api = {

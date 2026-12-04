@@ -17,7 +17,12 @@ import { formatDate, formatValue, title } from "@/lib/format";
 import { Button } from "@/components/ui/button";
 import { CompanyPicker } from "./company-picker";
 import { ErrorState } from "@/components/ui/states";
+import {
+  WorkerAvailability,
+  useResearchAvailability,
+} from "./worker-availability";
 export function CompareCompanies() {
+  const availability = useResearchAvailability();
   const [tickers, setTickers] = useState<string[]>([]),
     [years, setYears] = useState(3),
     [metric, setMetric] = useState("revenue"),
@@ -252,8 +257,10 @@ export function CompareCompanies() {
               </p>
             </div>
             <Button
-              disabled={research.isPending}
-              onClick={() => research.mutate()}
+              disabled={research.isPending || !availability.available}
+              onClick={() => {
+                if (availability.available) research.mutate();
+              }}
             >
               {research.isPending ? (
                 <Loader2 size={15} className="spin" />
@@ -264,6 +271,7 @@ export function CompareCompanies() {
               <ArrowRight size={15} />
             </Button>
           </section>
+          <WorkerAvailability availability={availability} />
         </>
       )}
       {error && (

@@ -7,14 +7,26 @@ import type {
   SessionDetail,
 } from "@/types/research";
 export const researchApi = {
+  availability: () =>
+    request<{
+      status: "available" | "unavailable";
+      retry_after_seconds: number;
+    }>("/research/availability", "GET", undefined, 12000),
   download: async (id: string, format: "markdown" | "pdf") => {
     const response = await fetch(
       `/api/v1/research/reports/${id}/export?format=${format}`,
-      { credentials: "same-origin" },
+      { credentials: "same-origin", signal: AbortSignal.timeout(90000) },
     );
     if (!response.ok) {
-      const error = await response.json();
-      throw new Error(error.detail || "Report download failed");
+      if (response.status === 401)
+        window.location.replace(
+          new URL("/login", window.location.origin).toString(),
+        );
+      const error = await response.json().catch(() => null);
+      throw new Error(
+        error?.detail ||
+          "Report download is temporarily unavailable. Please try again shortly.",
+      );
     }
     const disposition = response.headers.get("content-disposition") || "";
     const filename =

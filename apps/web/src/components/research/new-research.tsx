@@ -12,6 +12,10 @@ import { z } from "zod";
 import { researchApi } from "@/lib/research-api";
 import { Button } from "@/components/ui/button";
 import { CompanyPicker } from "./company-picker";
+import {
+  WorkerAvailability,
+  useResearchAvailability,
+} from "./worker-availability";
 const suggestions = [
   {
     label: "Understand the business",
@@ -33,6 +37,7 @@ const suggestions = [
   },
 ];
 export function NewResearch() {
+  const availability = useResearchAvailability();
   const [question, setQuestion] = useState(""),
     [tickers, setTickers] = useState<string[]>([]),
     [busy, setBusy] = useState(false),
@@ -40,6 +45,7 @@ export function NewResearch() {
   const router = useRouter();
   async function submit(event: React.FormEvent) {
     event.preventDefault();
+    if (!availability.available || busy) return;
     setError("");
     const parsed = z
       .string()
@@ -80,6 +86,7 @@ export function NewResearch() {
           AI Research
         </span>
       </div>
+      <WorkerAvailability availability={availability} />
       <div className="research-compose-grid">
         <section className="panel research-compose">
           <div className="research-compose-heading">
@@ -113,7 +120,7 @@ export function NewResearch() {
             )}
             <div className="compose-footer">
               <small>SEC-covered US companies · Annual financial data</small>
-              <Button disabled={busy} type="submit">
+              <Button disabled={busy || !availability.available} type="submit">
                 {busy ? (
                   <Loader2 className="spin" size={16} />
                 ) : (

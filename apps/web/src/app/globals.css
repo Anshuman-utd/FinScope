@@ -3179,3 +3179,42 @@ tbody th {
     display: none;
   }
 }
+
+.worker-availability {
+  margin-bottom: 24px;
+  padding: 14px 18px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.worker-availability p {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0;
+}
+.worker-status-dot {
+  flex: 0 0 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #9a9e98;
+}
+.worker-online .worker-status-dot {
+  background: #196d61;
+}
+.worker-online {
+  color: #196d61;
+}
+.worker-availability > div {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+.worker-availability a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
